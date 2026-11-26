@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Симулятор пути выпускника</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, assured — old money: a private banker's ledger, not a crypto dashboard.
+   IDEA: a family wealth ledger: twelve years, three paths, the outcome written in ink.
+   PICTURE: the live fan chart of capital 18→30 in rubles of 2040, result plaques beside it.
+   COLOUR and TYPE: cream paper, forest-ink text, navy / burgundy / gold for the three paths; Cormorant Garamond + Inter.
+   LAYOUT: controls in one column, chart large; stack under 860px; "100 graduates" ledger and one-life story below. */
+:root{color-scheme:light;--bg:#F4EFE3;--paper:#FBF8F1;--line:#DDD3BD;--ink:#1E2B26;--ink2:#5E6659;
+--job:#2A5C9E;--biz:#B03A46;--hyb:#A9822F;--green:#2E4A3F;--gold:#B08D57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.age{font-family:"Cormorant Garamond",Georgia,serif}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;margin:0 0 12px;font-weight:600;text-wrap:balance}
+h2{font-size:30px;margin:0 0 12px;font-weight:600}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1320px;margin:0 auto}
+.rule{height:1px;background:var(--gold);opacity:.6;margin:0 max(5vw,16px)}
+.lead{color:var(--ink2);max-width:70ch;margin:0}
+.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:28px;align-items:start}
+.ctl{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.seg button,.btn{font:500 15px "Inter",sans-serif;min-height:44px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#F4EFE3;border-color:var(--green)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--ink2);margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row b{color:var(--ink);font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;height:30px;accent-color:var(--green)}
+.hint{font-size:13px;color:var(--ink2);margin:2px 0 0}
+.reset{margin-top:14px;width:100%}
+.fig{position:relative;height:clamp(320px,42vw,460px);background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--green);color:#F4EFE3;border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 6px 20px #0003;display:none;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;border-top:4px solid var(--c)}
+.tile h3{margin:0;font:600 15px "Inter",sans-serif;letter-spacing:.02em}
+.tile .big{font-size:clamp(28px,3.2vw,38px);font-weight:700;line-height:1.05;margin:6px 0 2px;white-space:nowrap}
+.tile p{margin:2px 0;font-size:14px;color:var(--ink2)}
+.tile p b{color:var(--ink)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.stack{display:flex;height:38px;border-radius:4px;overflow:hidden;gap:2px}
+.stack span{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:0 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pick .btn{padding:0 16px}
+.pick .btn[aria-pressed=true]{background:var(--c);color:#FBF8F1;border-color:var(--c)}
+.go{background:var(--green);color:#F4EFE3;border:0;font-weight:600;padding:0 22px}
+ol.story{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.story li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:8px 14px}
+.story .age{font-size:26px;font-weight:700}
+.story .st{font-size:14px;color:var(--ink2)}
+.story .ev{color:var(--biz);font-size:14px}
+.story .nw{font-weight:600;white-space:nowrap;text-align:right}
+.neg{color:var(--biz)}
+.verdict{margin-top:12px;font-size:18px;font-family:"Cormorant Garamond",serif;font-weight:600}
+.note{font-size:13px;color:var(--ink2)}
+@media(max-width:860px){.grid,.life{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr)}ol.story li{grid-template-columns:44px minmax(0,1fr)}.story .nw{grid-column:2;text-align:left}}
+@media(prefers-reduced-motion:no-preference){.stack span{transition:flex-grow .4s}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>Работа, бизнес или гибрид: сколько у тебя будет к 30 годам?</h1>
+  <p class="lead">Симулятор проживает 12 лет — с 18 до 30 — 4 000 раз для каждой стратегии. Выпускник учится, работает, растёт по карьере, инвестирует и рискует. Двигай ползунки — расчёт обновится сразу. Суммы — в рублях (юанях, долларах) 2040 года.</p>
+</section>
+<div class="rule"></div>
+<section class="band">
+  <div class="grid">
+    <form class="ctl" id="ctl" autocomplete="off">
+      <div class="seg" role="group" aria-label="Страна">
+        <button type="button" data-c="ru" aria-pressed="true">Россия</button>
+        <button type="button" data-c="cn" aria-pressed="false">Китай</button>
+        <button type="button" data-c="us" aria-pressed="false">США</button>
+      </div>
+      <label for="start"><span class="row">Зарплата после вуза, в месяц <b id="startV"></b></span></label>
+      <input type="range" id="start">
+      <p class="hint">До налогов, в сегодняшних ценах.</p>
+      <label for="s3"><span class="row">Бизнес живёт 3 года <b id="s3V"></b></span></label>
+      <input type="range" id="s3" min="20" max="95" step="5">
+      <p class="hint">Реальность: Россия 50%, США ≈ 50%, Китай ≈ 30%.</p>
+      <label for="save"><span class="row">Откладываю из «лишних» денег <b id="saveV"></b></span></label>
+      <input type="range" id="save" min="10" max="80" step="5" value="50">
+      <label for="stock"><span class="row">Доля акций в портфеле <b id="stockV"></b></span></label>
+      <input type="range" id="stock" min="0" max="100" step="10" value="60">
+      <label for="side"><span class="row">Доход своего проекта на старте <b id="sideV"></b></span></label>
+      <input type="range" id="side" min="0" max="40" step="2" value="12">
+      <p class="hint">В процентах от зарплаты. Влияет только на гибрид.</p>
+      <button type="button" class="btn reset" id="reset">Вернуть значения из проекта</button>
+    </form>
+    <div>
+      <div class="legend"><span><i style="background:var(--job)"></i>Работа</span><span><i style="background:var(--biz)"></i>Бизнес</span><span><i style="background:var(--hyb)"></i>Гибрид</span><span>линия — типичный выпускник (медиана), заливка — 80% исходов</span></div>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Капитал от 18 до 30 лет по стратегиям"></svg><div class="tip" id="tip"></div></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </div>
+</section>
+<div class="rule"></div>
+<section class="band">
+  <h2>Из 100 выпускников к 30 годам</h2>
+  <div class="legend" id="barLegend"></div>
+  <div class="bars" id="bars"></div>
+</section>
+<div class="rule"></div>
+<section class="band">
+  <div class="life">
+    <div>
+      <h2>Прожить одну жизнь</h2>
+      <p class="lead">Статистика — это тысячи жизней. Нажми кнопку, чтобы увидеть одну случайную: что случилось с выпускником год за годом. Справа — капитал в конце каждого года, в деньгах того года.</p>
+      <div class="pick" id="pick" role="group" aria-label="Стратегия"></div>
+      <button type="button" class="btn go" id="go">Прожить одну жизнь</button>
+      <p class="verdict" id="verdict"></p>
+    </div>
+    <ol class="story" id="story"></ol>
+  </div>
+</section>
+<section class="band">
+  <p class="note">Модель из индивидуального проекта Атяшкина Дамира (Лицей № 62) «Работа, бизнес или гибрид? Монте-Карло моделирование финансового пути выпускника от 18 до 30 лет». Источники параметров: Росстат, Банк России, hh.ru, «Точка Банк», Мосбиржа, MyCOS, НБС КНР, NACE, BLS. Суммы переведены в деньги 2040 года при инфляции 5% (Россия), 2% (Китай), 2,5% (США). Учебная модель, а не финансовый совет.</p>
+</section>
+<script>
+const COUNTRIES = {
+  ru: {name: "Россия", cur: "₽", start: 150000, min: 40000, max: 300000, step: 5000, net: 0.87, part: 40000, stud_cost: 25000, live: 50000,
+       g_mu: 0.04, g_sigma: 0.05, p_unemp: 0.04, first_job_fail: 0.05, stock_mu: 0.053, stock_sd: 0.25, safe: 0.035, r_debt: 0.10,
+       infl: 0.05, s3: 50, late_ratio: (1 - Math.pow(0.84, 0.5)) / (1 - Math.pow(0.5, 1 / 3)), biz_sigma: 0.45},
+  cn: {name: "Китай", cur: "¥", start: 10000, min: 4000, max: 25000, step: 250, net: 0.85, part: 3000, stud_cost: 2000, live: 5000,
+       g_mu: 0.045, g_sigma: 0.06, p_unemp: 0.06, first_job_fail: 0.17, stock_mu: 0.03, stock_sd: 0.25, safe: 0.015, r_debt: 0.05,
+       infl: 0.02, s3: 30, late_ratio: 0.15 / (1 - Math.exp(-1 / 2.5)), biz_sigma: 0.50},
+  us: {name: "США", cur: "$", start: 7500, min: 3500, max: 15000, step: 100, net: 0.76, part: 1500, stud_cost: 1200, live: 3500,
+       g_mu: 0.035, g_sigma: 0.06, p_unemp: 0.06, first_job_fail: 0.08, stock_mu: 0.0664, stock_sd: 0.18, safe: 0.02, r_debt: 0.06,
+       infl: 0.025, s3: 50, late_ratio: (1 - Math.pow(0.347 / 0.796, 1 / 9)) / 0.204, biz_sigma: 0.55}
+};
+const STRATS = ["Работа", "Бизнес", "Гибрид"];
+const AGE0 = 18, AGE_GRAD = 22, YEARS = 12, AGE_NOW = 16, YEAR_NOW = 2026;
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function makeRng(seed) {
+  const u = seed == null ? Math.random : mulberry32(seed);
+  let spare = null;
+  const normal = (mu, s) => {
+    if (spare !== null) { const z = spare; spare = null; return mu + s * z; }
+    let a, b, r;
+    do { a = 2 * u() - 1; b = 2 * u() - 1; r = a * a + b * b; } while (r >= 1 || r === 0);
+    const f = Math.sqrt(-2 * Math.log(r) / r);
+    spare = b * f;
+    return mu + s * a * f;
+  };
+  return {u, normal, logn: (mu, s) => Math.exp(normal(mu, s))};
+}
+
+// p: параметры страны + {start, s3, save, stock, side}. Деньги — в ценах 2026 года.
+function simLife(p, strat, R, log) {
+  const S0 = p.start * 12, live = p.live * 12;
+  const he = 1 - Math.pow(p.s3 / 100, 1 / 3), hl = he * p.late_ratio;
+  const hyb = strat === "Гибрид", biz = strat === "Бизнес", LN13 = Math.log(1.3);
+  const stockArith = p.stock_mu + p.stock_sd * p.stock_sd / 2;
+  const muP = p.stock * stockArith + (1 - p.stock) * p.safe, sdP = p.stock * p.stock_sd;
+  const sideK = p.side / 12;
+  let salary = S0 * R.logn(-0.045, 0.3), capital = 0, employed = false;
+  let inBiz = false, bizAge = 0, profit = 0, hazMult = 1;
+  let side = hyb && R.u() < 0.6 ? 0.12 * S0 * sideK * R.logn(0, 0.6) : 0;
+  const partJob = R.u() < 0.6;
+  const ev = log ? [] : null, path = [0];
+  for (let t = 0; t < YEARS; t++) {
+    const age = AGE0 + t, student = age < AGE_GRAD, notes = [];
+    if (log && t === 0) { notes.push("поступил в вуз"); if (hyb && side > 0) notes.push("запустил свой проект"); }
+    if (age === AGE_GRAD && !inBiz) {
+      employed = R.u() > p.first_job_fail;
+      if (biz) { inBiz = true; employed = false; capital -= S0; profit = 0.45 * S0 * R.logn(0, 0.6); if (log) notes.push("открыл бизнес в долг"); }
+      else if (log) notes.push(employed ? "вышел на работу" : "не нашёл работу сразу");
+    }
+    let income, cmin;
+    if (student) { cmin = p.stud_cost * 12; income = partJob ? p.part * 12 : cmin; }
+    else { income = (!inBiz && employed ? salary * p.net : 0) + (inBiz ? profit * 0.94 : 0); cmin = live; }
+    if (hyb && !inBiz) income += side * 0.94;
+    const spend = income > cmin ? cmin + (1 - p.save) * (income - cmin) : cmin;
+    const port = R.normal(muP, sdP);
+    capital = capital * (1 + (capital >= 0 ? port : p.r_debt)) + income - spend;
+    if (log && capital > 0 && port < -0.12) notes.push("кризис на бирже");
+    const status = student ? (inBiz ? "студент, свой бизнес" : hyb && side > 0 ? "учёба + проект" : partJob ? "учёба + подработка" : "учёба, помогают родители")
+      : inBiz ? "бизнес" : employed ? (hyb && side > 0 ? "работа + проект" : "работа") : "без работы";
+    if (!student) {
+      const work = !inBiz && employed;
+      if (work) {
+        const gr = R.normal(p.g_mu, p.g_sigma) - (hyb ? 0.01 : 0);
+        const jump = R.u() < 0.25 ? Math.max(R.normal(0.2, 0.08), 0) : 0;
+        salary *= Math.exp(gr) * (1 + jump);
+        if (log && jump > 0) notes.push("повышение / новая работа +" + Math.round(jump * 100) + "%");
+      }
+      const empOld = employed;
+      if (work && R.u() < p.p_unemp) { employed = false; if (log) notes.push("потерял работу"); }
+      else if (!inBiz && !empOld && R.u() < 0.75) { employed = true; if (log && age > AGE_GRAD) notes.push("нашёл работу"); }
+      if (inBiz) {
+        const dies = R.u() < (bizAge < 3 ? he : hl) * hazMult;
+        bizAge++;
+        if (dies) {
+          inBiz = false; profit = 0; employed = R.u() < 0.5;
+          salary = S0 * R.logn(0, 0.3) * Math.pow(1 + p.g_mu + 0.05, bizAge / 2); bizAge = 0;
+          if (log) notes.push("бизнес закрылся" + (capital < 0 ? ", остался долг" : ""));
+        } else profit *= Math.exp(R.normal(LN13, p.biz_sigma));
+      }
+    }
+    if (hyb) {
+      if (side > 0 && !inBiz) {
+        if (R.u() < he) { side = 0; if (log) notes.push("проект не взлетел"); }
+        else side *= Math.exp(R.normal(LN13, p.biz_sigma));
+      }
+      if (side === 0 && !inBiz && R.u() < 0.35) { side = 0.12 * S0 * sideK * R.logn(0, 0.6); if (log) notes.push("новая идея"); }
+      const bench = student ? Math.max(salary, S0) : salary;
+      if (!inBiz && side > 0 && side >= 0.7 * bench) {
+        inBiz = true; profit = side * 1.6; hazMult = 0.5; bizAge = 3; side = 0;
+        if (student) employed = false;
+        if (log) notes.push("проект перерос в бизнес");
+      }
+    }
+    const nw = capital + (inBiz ? profit : 0);
+    path.push(nw);
+    if (log) ev.push({age: age + 1, status, nw, notes});
+  }
+  return {nw: path[YEARS], path, events: ev, salary};
+}
+
+function runAll(p, n, seed) {
+  const R = makeRng(seed), out = {};
+  const q = (arr, pc) => { const a = Array.from(arr).sort((x, y) => x - y); return a[Math.floor(pc / 100 * (a.length - 1))]; };
+  for (const s of STRATS) {
+    const finals = new Float64Array(n), paths = Array.from({length: YEARS + 1}, () => new Float64Array(n));
+    for (let i = 0; i < n; i++) {
+      const r = simLife(p, s, R, false);
+      finals[i] = r.nw;
+      for (let y = 0; y <= YEARS; y++) paths[y][i] = r.path[y];
+    }
+    const band = [10, 50, 90].map(pc => paths.map(a => q(a, pc)));
+    out[s] = {finals, median: q(finals, 50), mean: finals.reduce((a, b) => a + b, 0) / n, p90: q(finals, 90), band};
+  }
+  return out;
+}
+{
+const $ = id => document.getElementById(id);
+const COL = {"Работа": "var(--job)", "Бизнес": "var(--biz)", "Гибрид": "var(--hyb)"};
+const HEX = {"Работа": "#2A5C9E", "Бизнес": "#B03A46", "Гибрид": "#A9822F"};
+let country = "ru", res = null, P = null, pickStrat = "Гибрид";
+const fnum = (x, d = 1) => x.toLocaleString("ru-RU", {minimumFractionDigits: d, maximumFractionDigits: d});
+const fac = age => Math.pow(1 + P.infl, age - AGE_NOW);          // перевод в деньги того года
+function money(v, age) {                                         // v — в ценах 2026 года
+  const x = v * (age == null ? 1 : fac(age)), a = Math.abs(x), sign = x < 0 ? "−" : "";
+  if (a >= 1e9) return sign + fnum(a / 1e9, 1) + " млрд " + P.cur;
+  if (a >= 1e6) return sign + fnum(a / 1e6, a >= 1e8 || Math.abs(a / 1e6 - Math.round(a / 1e6)) < 1e-9 ? 0 : 1) + " млн " + P.cur;
+  if (a >= 1e3) return sign + fnum(a / 1e3, 0) + " тыс. " + P.cur;
+  return sign + fnum(a, 0) + " " + P.cur;
+}
+function params() {
+  const c = COUNTRIES[country];
+  return {...c, start: +$("start").value, s3: +$("s3").value, save: +$("save").value / 100, stock: +$("stock").value / 100, side: +$("side").value};
+}
+function setCountry(k, keep) {
+  country = k;
+  const c = COUNTRIES[k];
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === k));
+  const s = $("start");
+  s.min = c.min; s.max = c.max; s.step = c.step;
+  if (!keep) { s.value = c.start; $("s3").value = c.s3; }
+  update();
+}
+function labels() {
+  const c = COUNTRIES[country];
+  $("startV").textContent = Number($("start").value).toLocaleString("ru-RU") + " " + c.cur;
+  $("s3V").textContent = $("s3").value + "%";
+  $("saveV").textContent = $("save").value + "%";
+  $("stockV").textContent = $("stock").value + "%";
+  $("sideV").textContent = $("side").value + "%";
+}
+let timer = null;
+function update() {
+  labels();
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    P = params();
+    res = runAll(P, 4000, 2026);
+    draw(); tiles(); bars();
+  }, 60);
+}
+
+const svg = $("svg"), fig = $("fig"), tip = $("tip");
+let geo = null;
+function nominalBand(s, k) { return res[s].band[k].map((v, i) => v * fac(AGE0 + i)); }
+function draw() {
+  if (!res) return;
+  const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 520;
+  const m = {l: narrow ? 40 : 56, r: narrow ? 76 : 118, t: 26, b: 34};
+  const unit = Math.abs(nominalBand("Гибрид", 1)[YEARS]) >= 2e6 ? 1e6 : 1e3, un = unit === 1e6 ? "млн" : "тыс.";
+  let lo = 0, hi = 1;
+  for (const s of STRATS) { lo = Math.min(lo, ...nominalBand(s, 0)); hi = Math.max(hi, ...nominalBand(s, 2)); }
+  hi = Math.min(hi, Math.max(nominalBand("Гибрид", 1)[YEARS] * 2.6, nominalBand("Работа", 2)[YEARS] * 1.2)) / unit;
+  lo = Math.max(lo / unit, -hi * 0.35);
+  const raw = (hi - lo) / 5, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 5, 10].map(k => k * mag).find(v => v >= raw);
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = a => m.l + (a - AGE0) / YEARS * (W - m.l - m.r);
+  const y = v => m.t + (hi - Math.max(lo, Math.min(hi, v / unit))) / (hi - lo) * (H - m.t - m.b);
+  geo = {x, y, m, W, H};
+  let g = `<rect x="${x(18)}" y="${m.t}" width="${x(22) - x(18)}" height="${H - m.t - m.b}" fill="#EFE7D4"/>`;
+  g += `<text x="${(x(18) + x(22)) / 2}" y="${m.t + 16}" text-anchor="middle" fill="#5E6659" font-size="12">учёба</text>`;
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    const yy = m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="${Math.abs(v) < 1e-9 ? "#A79D86" : "#E3DCCB"}" stroke-width="1"/>`;
+    g += `<text x="${m.l - 8}" y="${yy + 4}" text-anchor="end" fill="#5E6659" font-size="12">${fnum(v, step < 1 ? 1 : 0)}</text>`;
+  }
+  for (let a = 18; a <= 30; a += narrow ? 4 : 2) g += `<text x="${x(a)}" y="${H - 10}" text-anchor="middle" fill="#5E6659" font-size="12">${a}</text>`;
+  g += `<text x="${m.l}" y="14" fill="#5E6659" font-size="12">капитал, ${un} ${P.cur} того года · возраст, лет</text>`;
+  const pts = arr => arr.map((v, i) => `${x(AGE0 + i)},${y(v)}`).join(" ");
+  for (const s of STRATS) {
+    const b0 = nominalBand(s, 0), b2 = nominalBand(s, 2);
+    g += `<polygon points="${pts(b2)} ${b0.map((v, i) => `${x(AGE0 + i)},${y(v)}`).reverse().join(" ")}" fill="${HEX[s]}" opacity=".13"/>`;
+  }
+  const ends = STRATS.map(s => ({s, v: y(nominalBand(s, 1)[YEARS])})).sort((a, b) => a.v - b.v);
+  for (let i = 1; i < ends.length; i++) if (ends[i].v - ends[i - 1].v < 18) ends[i].v = ends[i - 1].v + 18;
+  for (const s of STRATS) {
+    const b1 = nominalBand(s, 1);
+    g += `<polyline points="${pts(b1)}" fill="none" stroke="${HEX[s]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g += `<circle cx="${x(30)}" cy="${y(b1[YEARS])}" r="5" fill="${HEX[s]}" stroke="#FBF8F1" stroke-width="2"/>`;
+    const e = ends.find(o => o.s === s);
+    g += `<text x="${x(30) + 10}" y="${e.v + 4}" fill="#1E2B26" font-size="13" font-weight="600">${narrow ? s.slice(0, 3) + "." : s} ${fnum(b1[YEARS] / unit, 1)}</text>`;
+  }
+  g += `<line id="cross" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="#1E2B26" stroke-opacity=".4" visibility="hidden"/>`;
+  svg.innerHTML = g;
+}
+fig.addEventListener("pointermove", e => {
+  if (!geo || !res) return;
+  const r = svg.getBoundingClientRect(), px = e.clientX - r.left;
+  const i = Math.max(0, Math.min(YEARS, Math.round((px - geo.m.l) / (geo.W - geo.m.l - geo.m.r) * YEARS)));
+  const cx = geo.x(AGE0 + i), cross = svg.querySelector("#cross");
+  if (!cross) return;
+  cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+  tip.innerHTML = `<b>${AGE0 + i} лет</b> (${YEAR_NOW + AGE0 + i - AGE_NOW} год) · типичный итог<br>` + STRATS.map(s => `${s}: <b>${money(res[s].band[1][i], AGE0 + i)}</b>`).join("<br>");
+  tip.style.display = "block";
+  const tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(cx + 12, 4), geo.W - tw - 4) + "px";
+  tip.style.top = (geo.m.t + 6) + "px";
+});
+fig.addEventListener("pointerleave", () => { tip.style.display = "none"; const c = svg.querySelector("#cross"); if (c) c.setAttribute("visibility", "hidden"); });
+
+function thresholds() {               // 10 и 30 млн ₽ для России; для других стран — то же число годовых зарплат
+  const base = P.start * 12 * P.net * fac(30);
+  const k1 = 10e6 / (150000 * 12 * 0.87 * Math.pow(1.05, 14)), k2 = 3 * k1;
+  if (country === "ru") return [10e6, 30e6];
+  const r = v => { const p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; };
+  return [r(k1 * base), r(k2 * base)];
+}
+function tiles() {
+  const [, t2] = thresholds();
+  $("tiles").innerHTML = STRATS.map(s => {
+    const r = res[s], n = r.finals.length, f30 = fac(30);
+    let debt = 0, top = 0;
+    for (const v of r.finals) { if (v < 0) debt++; if (v * f30 >= t2) top++; }
+    return `<div class="tile" style="--c:${COL[s]}"><h3>${s}</h3><div class="big">${money(r.median, 30)}</div>
+      <p>типичный итог в 30 лет · сегодня это ${money(r.median)}</p>
+      <p>в долгах: <b>${Math.round(debt / n * 100)}%</b> · от ${money(t2 / f30, 30)}: <b>${Math.round(top / n * 100)}%</b></p>
+      <p>в среднем: <b>${money(r.mean, 30)}</b></p></div>`;
+  }).join("");
+}
+function bars() {
+  const [t1, t2] = thresholds(), f30 = fac(30);
+  const cats = [["в долгах", v => v < 0, "#B03A46", "#FBF8F1"], [`до ${money(t1 / f30, 30)}`, v => v >= 0 && v < t1, "#E6DCC3", "#1E2B26"],
+                [`${money(t1 / f30, 30)} – ${money(t2 / f30, 30)}`, v => v >= t1 && v < t2, "#C4A766", "#1E2B26"], [`от ${money(t2 / f30, 30)}`, v => v >= t2, "#7A5C17", "#FBF8F1"]];
+  $("barLegend").innerHTML = cats.map(([n, , c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
+  $("bars").innerHTML = STRATS.map(s => {
+    const fs = res[s].finals, n = fs.length;
+    return `<div class="bar"><b>${s}</b><div class="stack">` + cats.map(([, f, c, ink]) => {
+      let k = 0; for (const v of fs) if (f(v * f30)) k++;
+      const pc = Math.round(k / n * 100);
+      return `<span style="flex-grow:${k / n};background:${c};color:${ink}" title="${pc} из 100">${pc >= 6 ? pc : ""}</span>`;
+    }).join("") + `</div></div>`;
+  }).join("");
+}
+function picks() {
+  $("pick").innerHTML = STRATS.map(s => `<button type="button" class="btn" style="--c:${COL[s]}" data-s="${s}" aria-pressed="${s === pickStrat}">${s}</button>`).join("");
+}
+$("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pickStrat = b.dataset.s; picks(); });
+$("go").addEventListener("click", () => {
+  P = params();
+  const life = simLife(P, pickStrat, makeRng(null), true);
+  $("story").innerHTML = life.events.map(e => `<li><span class="age">${e.age}</span><span><span class="st">${e.status}</span>${e.notes.length ? `<br><span class="ev">${e.notes.join(" · ")}</span>` : ""}</span><span class="nw ${e.nw < 0 ? "neg" : ""}">${money(e.nw, e.age)}</span></li>`).join("");
+  const med = res ? res[pickStrat].median : 0;
+  $("verdict").textContent = life.nw < 0 ? "В 30 лет этот выпускник в долгах." :
+    life.nw > med ? `Повезло: итог лучше, чем у типичного выпускника (${money(med, 30)}).` : `Итог скромнее, чем у типичного выпускника (${money(med, 30)}).`;
+});
+document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setCountry(b.dataset.c); });
+["start", "s3", "save", "stock", "side"].forEach(id => $(id).addEventListener("input", update));
+$("reset").addEventListener("click", () => { $("save").value = 50; $("stock").value = 60; $("side").value = 12; setCountry(country); });
+const ro = new ResizeObserver(() => draw()); ro.observe(fig);
+picks();
+setCountry("ru");
+}
+</script>
+</body></html>

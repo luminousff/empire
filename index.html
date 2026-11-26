@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С нуля до империи — путь до 30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F4EFE4;--paper:#FCFAF5;--ink:#1C2924;--ink2:#5C6458;--ink3:#8A8C7E;--line:#E4DBC8;--forest:#1F3A2E;--forest2:#2C4F3F;--deep:#152A20;--gold:#A9822F;--gold2:#D6B878;--gold3:#F1E4C4;--job:#2A5C9E;--biz:#B03A46;--hyb:#A9822F;--good:#2E7D4F;--bad:#B03A46;--r:14px;--sh:0 1px 2px rgba(30,40,30,.05),0 6px 24px rgba(30,40,30,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.muted{color:var(--ink2)}.tiny{font-size:12px;color:var(--ink3)}
+.good{color:var(--good)}.bad{color:var(--bad)}.goldc{color:var(--gold)}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+/* ---------- старт ---------- */
+#start{min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#2C4F3F 0%,#1F3A2E 45%,#132419 100%);color:#F4EFE3;padding:28px 16px 40px;display:flex;justify-content:center}
+.st{max-width:760px;width:100%}
+.st .crest{width:64px;height:64px;border:1.5px solid var(--gold2);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 26px 'Cormorant Garamond',serif;color:var(--gold2);margin:8px auto 16px;animation:fadeUp .8s both}
+.st h1{font-size:clamp(44px,9vw,76px);line-height:.95;text-align:center;animation:fadeUp .8s .1s both}
+.st h1 em{font-style:italic;color:var(--gold2)}
+.st .lead{text-align:center;color:#D8D2C2;max-width:560px;margin:14px auto 26px;animation:fadeUp .8s .2s both}
+.st .eyebrow{text-align:center;color:var(--gold2);display:block;animation:fadeUp .8s both}
+.st .box{background:rgba(255,255,255,.04);border:1px solid rgba(214,184,120,.35);border-radius:18px;padding:20px;margin-bottom:14px;animation:fadeUp .8s .3s both}
+.st label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#B9B09A;margin-bottom:8px}
+.st input{width:100%;padding:13px 14px;border:1px solid #4A6657;background:rgba(0,0,0,.18);color:#F4EFE3;font:inherit;border-radius:10px;outline:none}
+.st input:focus{border-color:var(--gold2)}
+.chips{display:grid;gap:8px}
+.chips.c3{grid-template-columns:repeat(3,1fr)}
+@media(min-width:620px){.chips.c5{grid-template-columns:repeat(2,1fr)}}
+.chip{padding:12px;border:1px solid #4A6657;background:rgba(0,0,0,.15);border-radius:12px;text-align:left;color:#D8D2C2;transition:.2s}
+.chip b{display:block;color:#F4EFE3;font-weight:600}
+.chip small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.chip.on{border-color:var(--gold2);background:rgba(214,184,120,.14);box-shadow:inset 0 0 0 1px var(--gold2)}
+.gold-btn{width:100%;padding:16px;border:0;border-radius:12px;background:linear-gradient(180deg,#E2C68A,#C9A55E);color:#1B2D23;font-weight:700;font-size:17px;letter-spacing:.02em;box-shadow:0 6px 20px rgba(201,165,94,.35);transition:.2s}
+.gold-btn:hover{transform:translateY(-1px)}
+.ghost-btn{width:100%;padding:13px;border:1px solid var(--gold2);border-radius:12px;background:transparent;color:var(--gold2);font-weight:600;margin-top:10px}
+/* ---------- шапка ---------- */
+#app{min-height:100vh;padding-bottom:40px}
+.hdr{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1F3A2E,#18301F);color:#F4EFE3;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.hdr-in{max-width:1180px;margin:0 auto;padding:10px 14px 8px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.hdr .date{font-size:13px;color:#C9C2B0}
+.hdr .date b{color:#F4EFE3;font-weight:600}
+.hdr .cap{font:700 26px/1 'Cormorant Garamond',serif;color:var(--gold2);white-space:nowrap}
+.hdr .cap small{font:500 12px Inter;color:#B9B09A;margin-left:6px}
+.speed{display:flex;gap:4px;justify-self:end;grid-row:span 2;align-items:center}
+.speed button{width:38px;height:34px;border-radius:9px;border:1px solid rgba(214,184,120,.35);background:rgba(255,255,255,.04);color:#E9E2D0;font-size:13px;font-weight:600;padding:0}
+.speed button.on{background:var(--gold2);color:#1B2D23;border-color:var(--gold2)}
+.speed .sk{width:auto;padding:0 8px;font-size:12px}
+.meters{display:flex;gap:14px;font-size:12px;color:#C9C2B0;flex-wrap:wrap;align-items:center}
+.meter{display:flex;align-items:center;gap:6px}
+.meter i{display:block;width:70px;height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.meter i b{display:block;height:100%;border-radius:4px;transition:width .3s}
+@media(max-width:640px){.speed{grid-row:auto;grid-column:1/-1;justify-self:stretch}.speed button{flex:1}.hdr .cap{font-size:23px}}
+.tabs{position:sticky;top:var(--hh,96px);z-index:15;background:rgba(244,239,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:1180px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 13px;border-radius:999px;border:1px solid transparent;background:transparent;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:.2s}
+.tab.on{background:var(--forest);color:#F4EFE3}
+.tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bad);margin-left:5px;vertical-align:middle}
+main{max-width:1180px;margin:0 auto;padding:14px}
+/* ---------- карточки ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.anim .card,.anim .hero,.anim .kpi{animation:fadeUp .4s both}
+.anim .g>*:nth-child(2){animation-delay:.05s}.anim .g>*:nth-child(3){animation-delay:.1s}.anim .g>*:nth-child(4){animation-delay:.15s}
+.card h3{font-size:24px;margin-bottom:10px;display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.card h4{font-size:19px;margin:12px 0 6px}
+.g{display:grid;gap:12px}
+.g2{display:grid;gap:12px}@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}}
+.g3{display:grid;gap:12px}@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.kpi .k{font-size:12px;color:var(--ink2)}
+.kpi .v{font:700 23px/1.15 'Cormorant Garamond',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{font-size:11.5px;color:var(--ink3)}
+.hero{background:linear-gradient(135deg,#1F3A2E 0%,#2C4F3F 60%,#3B5E4B 100%);color:#F4EFE3;border-radius:18px;padding:18px 18px 16px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(214,184,120,.25)}
+.hero .big{font:700 clamp(38px,8vw,54px)/1 'Cormorant Garamond',serif;color:var(--gold2);margin:6px 0}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--gold3);color:#5E4A1C;border:1px solid #E5D2A6}
+.hero .badge{background:rgba(214,184,120,.18);color:var(--gold2);border-color:rgba(214,184,120,.4)}
+.xp{height:6px;background:rgba(255,255,255,.12);border-radius:4px;margin-top:10px;overflow:hidden}
+.xp b{display:block;height:100%;background:var(--gold2)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{white-space:nowrap;padding:9px 13px;border-radius:10px;border:1px solid var(--forest);background:var(--forest);color:#F4EFE3;font-weight:600;font-size:14px;transition:.15s}
+.btn:hover:not(:disabled){background:var(--forest2)}
+.btn.o{background:transparent;color:var(--forest)}
+.btn.o:hover:not(:disabled){background:#EFE9DA}
+.btn.g{background:var(--gold);border-color:var(--gold)}
+.btn.r{background:transparent;color:var(--bad);border-color:#D9A3A9}
+.btn.s{padding:6px 10px;font-size:13px;border-radius:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:7px 11px;font-size:13px;color:var(--ink2)}
+.seg button.on{background:var(--forest);color:#F4EFE3}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;transition:.2s}
+.item+.item{margin-top:8px}
+.item.on{border-color:var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.item .t{font-weight:600}
+.item .d{font-size:13px;color:var(--ink2);margin-top:2px}
+.req{font-size:12px;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.req span{padding:2px 8px;border-radius:999px;background:#F1ECDF;color:var(--ink2)}
+.req span.ok{background:#E3F0E7;color:var(--good)}
+.req span.no{background:#F6E3E5;color:var(--bad)}
+.bar{height:8px;border-radius:5px;background:#ECE5D4;overflow:hidden}
+.bar b{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--forest),#3E6B55);transition:width .4s}
+.bar.gold b{background:linear-gradient(90deg,#C9A55E,#E2C68A)}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.stat dt{color:var(--ink2)}.stat dd{margin:0;text-align:right;font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t td,table.t th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+table.t td.n,table.t th.n{text-align:right;white-space:nowrap}
+.feed{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.feed li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;display:grid;grid-template-columns:76px 1fr;gap:8px}
+.feed li .dd{font-size:11.5px;color:var(--ink3)}
+.feed li.good span{color:var(--good)}.feed li.bad span{color:var(--bad)}.feed li.gold span{color:var(--gold);font-weight:600}
+.biz-head{display:flex;gap:12px;align-items:center}
+.biz-ico{width:48px;height:48px;border-radius:12px;background:var(--gold3);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;border:1px solid #E5D2A6}
+.stars{color:var(--gold);letter-spacing:1px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#F1ECDF;color:var(--ink2)}
+.pill.good{background:#E3F0E7;color:var(--good)}.pill.bad{background:#F6E3E5;color:var(--bad)}.pill.gold{background:var(--gold3);color:#7A5E21}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700}
+.stepper b{min-width:26px;text-align:center}
+.ups{display:grid;gap:6px}
+.up{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:#F7F3EA;font-size:13px}
+.up .lv{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.up .lv i{width:14px;height:5px;border-radius:3px;background:#E1D8C3}
+.up .lv i.on{background:var(--gold)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:2px 0 6px}
+.legend i{display:inline-block;width:16px;border-top:2px dashed;margin-right:5px;vertical-align:middle}
+.legend i.me{border-top:3px solid var(--forest)}
+.empty{text-align:center;padding:26px 10px;color:var(--ink2)}
+.empty .e{font-size:40px}
+/* ---------- модалка ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(14,22,18,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.ov{align-items:center;padding:20px}}
+.modal{background:var(--bg);width:100%;max-width:600px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 18px 26px;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:slideUp .32s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:640px){.modal{border-radius:20px;border:1px solid var(--gold2)}}
+.modal h2{font-size:31px;line-height:1.05;margin:6px 0 10px}
+.modal p{margin:0 0 12px}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choices button{padding:13px 14px;border:1px solid var(--line);background:#fff;text-align:left;border-radius:12px;transition:.15s}
+.choices button:hover:not(:disabled){border-color:var(--forest);background:#FAF7F0}
+.choices button small{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px}
+.choices button.main{background:var(--forest);color:#F4EFE3;border-color:var(--forest)}
+.choices button.main small{color:#C9C2B0}
+.wz-steps{display:flex;gap:4px;margin:8px 0 14px}
+.wz-steps i{flex:1;height:4px;border-radius:3px;background:#E1D8C3}
+.wz-steps i.on{background:var(--gold)}
+.est{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+/* ---------- тосты ---------- */
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;display:grid;gap:6px;width:min(94vw,460px);pointer-events:none}
+.toast{background:rgba(28,41,36,.95);color:#F4EFE3;padding:10px 14px;border-radius:12px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:toastIn .3s both;border-left:3px solid var(--gold2)}
+.toast.good{border-left-color:#6FBF8B}.toast.bad{border-left-color:#E07A85}
+.toast.out{animation:toastOut .4s both}
+/* ---------- финал ---------- */
+#final{max-width:1080px;margin:0 auto;padding:16px}
+.fin-hero{background:radial-gradient(120% 90% at 50% 0%,#2C4F3F,#1F3A2E 50%,#132419);color:#F4EFE3;border-radius:22px;padding:34px 20px;text-align:center;border:1px solid var(--gold2);margin-bottom:14px;animation:fadeUp .6s both}
+.fin-hero h1{font-size:clamp(36px,7vw,58px);line-height:1.02;margin:8px 0}
+.fin-hero .big{font:700 clamp(48px,11vw,84px)/1 'Cormorant Garamond',serif;color:var(--gold2);margin:14px 0 6px;animation:glow 2.4s ease-in-out 1}
+.pct .r{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+.pct .tr{height:12px;background:#ECE5D4;border-radius:6px;overflow:hidden}
+.pct .tr b{display:block;height:100%;border-radius:6px;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+.ach{display:flex;flex-wrap:wrap;gap:8px}
+.ach span{padding:7px 11px;border-radius:999px;border:1px solid #E5D2A6;background:var(--gold3);font-size:13px}
+.ach span.neg{background:#F6E3E5;border-color:#E9BDC2;color:var(--bad)}
+.ach span.off{background:#F1ECDF;border-color:var(--line);color:var(--ink3)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+@keyframes grow{from{width:0}}
+@keyframes glow{50%{text-shadow:0 0 24px rgba(226,198,138,.65)}}
+@keyframes pulse{50%{opacity:.55}}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div id="start"><div class="st">
+ <div class="crest">62</div>
+ <span class="eyebrow">Игра по проекту Дамира Атяшкина · Лицей № 62</span>
+ <h1>С нуля <em>до империи</em></h1>
+ <p class="lead">Тебе 18, на счету почти ноль. Двенадцать лет, каждый день на счету: учись, работай, открывай бизнесы, бери кредиты, рискуй — и посмотри, кем станешь к 30.</p>
+ <div class="box"><label for="pname">Как тебя зовут</label><input id="pname" maxlength="22" placeholder="Имя"></div>
+ <div class="box"><label>Сложность</label><div class="chips c3" id="diffs"></div></div>
+ <div class="box"><label>Что после школы</label><div class="chips c5" id="edus"></div></div>
+ <button class="gold-btn" data-a="begin">Начать жизнь →</button>
+ <button class="ghost-btn hidden" id="contBtn" data-a="cont">Продолжить сохранённую игру</button>
+</div></div>
+<div id="app" class="hidden">
+ <div class="hdr" id="hdr"><div class="hdr-in">
+  <div><div class="date" id="hDate"></div><div class="cap" id="hCap"></div></div>
+  <div class="speed" id="hSpeed"></div>
+  <div class="meters" id="hMeters"></div>
+ </div></div>
+ <div class="tabs"><div class="tabs-in" id="tabs"></div></div>
+ <main id="view"></main>
+</div>
+<div id="final" class="hidden"></div>
+<div id="ov" class="ov hidden"><div class="modal" id="modal"></div></div>
+<div id="toasts"></div>
+<script>
+const COUNTRIES = {
+  ru: {name: "Россия", cur: "₽", start: 150000, min: 40000, max: 300000, step: 5000, net: 0.87, part: 40000, stud_cost: 25000, live: 50000,
+       g_mu: 0.04, g_sigma: 0.05, p_unemp: 0.04, first_job_fail: 0.05, stock_mu: 0.053, stock_sd: 0.25, safe: 0.035, r_debt: 0.10,
+       infl: 0.05, s3: 50, late_ratio: (1 - Math.pow(0.84, 0.5)) / (1 - Math.pow(0.5, 1 / 3)), biz_sigma: 0.45},
+  cn: {name: "Китай", cur: "¥", start: 10000, min: 4000, max: 25000, step: 250, net: 0.85, part: 3000, stud_cost: 2000, live: 5000,
+       g_mu: 0.045, g_sigma: 0.06, p_unemp: 0.06, first_job_fail: 0.17, stock_mu: 0.03, stock_sd: 0.25, safe: 0.015, r_debt: 0.05,
+       infl: 0.02, s3: 30, late_ratio: 0.15 / (1 - Math.exp(-1 / 2.5)), biz_sigma: 0.50},
+  us: {name: "США", cur: "$", start: 7500, min: 3500, max: 15000, step: 100, net: 0.76, part: 1500, stud_cost: 1200, live: 3500,
+       g_mu: 0.035, g_sigma: 0.06, p_unemp: 0.06, first_job_fail: 0.08, stock_mu: 0.0664, stock_sd: 0.18, safe: 0.02, r_debt: 0.06,
+       infl: 0.025, s3: 50, late_ratio: (1 - Math.pow(0.347 / 0.796, 1 / 9)) / 0.204, biz_sigma: 0.55}
+};
+const STRATS = ["Работа", "Бизнес", "Гибрид"];
+const AGE0 = 18, AGE_GRAD = 22, YEARS = 12, AGE_NOW = 16, YEAR_NOW = 2026;
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function makeRng(seed) {
+  const u = seed == null ? Math.random : mulberry32(seed);
+  let spare = null;
+  const normal = (mu, s) => {
+    if (spare !== null) { const z = spare; spare = null; return mu + s * z; }
+    let a, b, r;
+    do { a = 2 * u() - 1; b = 2 * u() - 1; r = a * a + b * b; } while (r >= 1 || r === 0);
+    const f = Math.sqrt(-2 * Math.log(r) / r);
+    spare = b * f;
+    return mu + s * a * f;
+  };
+  return {u, normal, logn: (mu, s) => Math.exp(normal(mu, s))};
+}
+
+// p: параметры страны + {start, s3, save, stock, side}. Деньги — в ценах 2026 года.
+function simLife(p, strat, R, log) {
+  const S0 = p.start * 12, live = p.live * 12;
+  const he = 1 - Math.pow(p.s3 / 100, 1 / 3), hl = he * p.late_ratio;
+  const hyb = strat === "Гибрид", biz = strat === "Бизнес", LN13 = Math.log(1.3);
+  const stockArith = p.stock_mu + p.stock_sd * p.stock_sd / 2;
+  const muP = p.stock * stockArith + (1 - p.stock) * p.safe, sdP = p.stock * p.stock_sd;
+  const sideK = p.side / 12;
+  let salary = S0 * R.logn(-0.045, 0.3), capital = 0, employed = false;
+  let inBiz = false, bizAge = 0, profit = 0, hazMult = 1;
+  let side = hyb && R.u() < 0.6 ? 0.12 * S0 * sideK * R.logn(0, 0.6) : 0;
+  const partJob = R.u() < 0.6;
+  const ev = log ? [] : null, path = [0];
+  for (let t = 0; t < YEARS; t++) {
+    const age = AGE0 + t, student = age < AGE_GRAD, notes = [];
+    if (log && t === 0) { notes.push("поступил в вуз"); if (hyb && side > 0) notes.push("запустил свой проект"); }
+    if (age === AGE_GRAD && !inBiz) {
+      employed = R.u() > p.first_job_fail;
+      if (biz) { inBiz = true; employed = false; capital -= S0; profit = 0.45 * S0 * R.logn(0, 0.6); if (log) notes.push("открыл бизнес в долг"); }
+      else if (log) notes.push(employed ? "вышел на работу" : "не нашёл работу сразу");
+    }
+    let income, cmin;
+    if (student) { cmin = p.stud_cost * 12; income = partJob ? p.part * 12 : cmin; }
+    else { income = (!inBiz && employed ? salary * p.net : 0) + (inBiz ? profit * 0.94 : 0); cmin = live; }
+    if (hyb && !inBiz) income += side * 0.94;
+    const spend = income > cmin ? cmin + (1 - p.save) * (income - cmin) : cmin;
+    const port = R.normal(muP, sdP);
+    capital = capital * (1 + (capital >= 0 ? port : p.r_debt)) + income - spend;
+    if (log && capital > 0 && port < -0.12) notes.push("кризис на бирже");
+    const status = student ? (inBiz ? "студент, свой бизнес" : hyb && side > 0 ? "учёба + проект" : partJob ? "учёба + подработка" : "учёба, помогают родители")
+      : inBiz ? "бизнес" : employed ? (hyb && side > 0 ? "работа + проект" : "работа") : "без работы";
+    if (!student) {
+      const work = !inBiz && employed;
+      if (work) {
+        const gr = R.normal(p.g_mu, p.g_sigma) - (hyb ? 0.01 : 0);
+        const jump = R.u() < 0.25 ? Math.max(R.normal(0.2, 0.08), 0) : 0;
+        salary *= Math.exp(gr) * (1 + jump);
+        if (log && jump > 0) notes.push("повышение / новая работа +" + Math.round(jump * 100) + "%");
+      }
+      const empOld = employed;
+      if (work && R.u() < p.p_unemp) { employed = false; if (log) notes.push("потерял работу"); }
+      else if (!inBiz && !empOld && R.u() < 0.75) { employed = true; if (log && age > AGE_GRAD) notes.push("нашёл работу"); }
+      if (inBiz) {
+        const dies = R.u() < (bizAge < 3 ? he : hl) * hazMult;
+        bizAge++;
+        if (dies) {
+          inBiz = false; profit = 0; employed = R.u() < 0.5;
+          salary = S0 * R.logn(0, 0.3) * Math.pow(1 + p.g_mu + 0.05, bizAge / 2); bizAge = 0;
+          if (log) notes.push("бизнес закрылся" + (capital < 0 ? ", остался долг" : ""));
+        } else profit *= Math.exp(R.normal(LN13, p.biz_sigma));
+      }
+    }
+    if (hyb) {
+      if (side > 0 && !inBiz) {
+        if (R.u() < he) { side = 0; if (log) notes.push("проект не взлетел"); }
+        else side *= Math.exp(R.normal(LN13, p.biz_sigma));
+      }
+      if (side === 0 && !inBiz && R.u() < 0.35) { side = 0.12 * S0 * sideK * R.logn(0, 0.6); if (log) notes.push("новая идея"); }
+      const bench = student ? Math.max(salary, S0) : salary;
+      if (!inBiz && side > 0 && side >= 0.7 * bench) {
+        inBiz = true; profit = side * 1.6; hazMult = 0.5; bizAge = 3; side = 0;
+        if (student) employed = false;
+        if (log) notes.push("проект перерос в бизнес");
+      }
+    }
+    const nw = capital + (inBiz ? profit : 0);
+    path.push(nw);
+    if (log) ev.push({age: age + 1, status, nw, notes});
+  }
+  return {nw: path[YEARS], path, events: ev, salary};
+}
+
+function runAll(p, n, seed) {
+  const R = makeRng(seed), out = {};
+  const q = (arr, pc) => { const a = Array.from(arr).sort((x, y) => x - y); return a[Math.floor(pc / 100 * (a.length - 1))]; };
+  for (const s of STRATS) {
+    const finals = new Float64Array(n), paths = Array.from({length: YEARS + 1}, () => new Float64Array(n));
+    for (let i = 0; i < n; i++) {
+      const r = simLife(p, s, R, false);
+      finals[i] = r.nw;
+      for (let y = 0; y <= YEARS; y++) paths[y][i] = r.path[y];
+    }
+    const band = [10, 50, 90].map(pc => paths.map(a => q(a, pc)));
+    out[s] = {finals, median: q(finals, 50), mean: finals.reduce((a, b) => a + b, 0) / n, p90: q(finals, 90), band};
+  }
+  return out;
+}
+if (typeof module !== "undefined") module.exports = {COUNTRIES, STRATS, runAll, simLife, makeRng, AGE0, YEARS, AGE_NOW, YEAR_NOW};
+// ===================== ДАННЫЕ ИГРЫ (все цены — в рублях 2026 года) =====================
+const START = new Date(2028, 8, 1), FINISH = new Date(2040, 8, 1);
+const TOTAL_DAYS = Math.round((FINISH - START) / 864e5);
+const MONTHS = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+const MONTHS_G = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const DOW = ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const SKILLS = {sales: "Продажи", mgmt: "Управление", fin: "Финансы", it: "IT", mkt: "Маркетинг"};
+
+const DIFF = {
+  easy: {t: "Лёгкий", demand: 1.15, crisis: 0.6, bad: 0.7, start: 50000},
+  real: {t: "Реальный", demand: 1.0, crisis: 1.0, bad: 1.0, start: 20000},
+  hard: {t: "Хардкор", demand: 0.88, crisis: 1.6, bad: 1.35, start: 0}
+};
+
+// ---------- образование ----------
+const EDU = {
+  uni_it:  {t: "Вуз: IT-факультет", d: "4 года. Каждый год +IT. Диплом открывает работу в банках и крупных компаниях.", years: 4, gain: {it: 0.9, fin: 0.1}, degree: true, drain: 0.55},
+  uni_eco: {t: "Вуз: экономика и финансы", d: "4 года. Растут Финансы и Маркетинг. Диплом нужен для аналитика.", years: 4, gain: {fin: 0.8, mkt: 0.3}, degree: true, drain: 0.5},
+  uni_mgmt:{t: "Вуз: менеджмент", d: "4 года. Управление и Продажи. Пригодится, когда будет своя команда.", years: 4, gain: {mgmt: 0.7, sales: 0.4}, degree: true, drain: 0.5},
+  college: {t: "Колледж (2 года)", d: "Быстрее в деле. Немного IT и продаж, но без вузовского диплома.", years: 2, gain: {it: 0.5, sales: 0.5}, degree: false, drain: 0.4},
+  none:    {t: "Сразу работать", d: "Без учёбы: полный рабочий день с первого дня, но потолок карьеры ниже и навыки только с опытом.", years: 0, gain: {}, degree: false, drain: 0}
+};
+
+// ---------- работа ----------
+// levels: должности по лестнице; pay — оклад в месяц; months — минимальный стаж для повышения
+const JOBS = [
+  {id: "courier", t: "Курьер", icon: "🛵", part: true, kind: "piece", req: {}, gain: {sales: 0.15}, stress: 1.25, layoff: 0,
+    nuance: "Деньги каждый день за заказы. Велосипед +30%, машина +80%. Можно в любое время, но сильно выматывает.",
+    levels: [{t: "Курьер", pay: 0}]},
+  {id: "barista", t: "Бариста", icon: "☕", part: true, kind: "tips", req: {}, gain: {sales: 0.35, mgmt: 0.05}, stress: 0.9, layoff: 0.02,
+    nuance: "Оклад плюс чаевые — они растут с навыком продаж. Смены вечером, удобно совмещать с учёбой. Здесь видно кофейный бизнес изнутри.",
+    levels: [{t: "Бариста", pay: 36000}, {t: "Старший бариста", pay: 48000, months: 8, req: {sales: 3}}, {t: "Управляющий кофейней", pay: 85000, months: 14, req: {mgmt: 3}}]},
+  {id: "seller", t: "Продавец-консультант", icon: "🛍", part: true, kind: "bonus", req: {}, gain: {sales: 0.45}, stress: 1.0, layoff: 0.03,
+    nuance: "Небольшой оклад и процент с продаж: чем выше навык продаж, тем больше бонус. Бывают тяжёлые выходные.",
+    levels: [{t: "Продавец", pay: 32000}, {t: "Старший продавец", pay: 45000, months: 8, req: {sales: 3}}, {t: "Директор магазина", pay: 95000, months: 18, req: {sales: 5, mgmt: 3}}]},
+  {id: "smm", t: "SMM-фрилансер", icon: "📱", part: true, kind: "freelance", req: {mkt: 2}, gain: {mkt: 0.5, sales: 0.1}, stress: 0.8, layoff: 0,
+    nuance: "Заказы приходят неровно: то пусто, то густо. Своё расписание. Растёт маркетинг — пригодится для бизнеса.",
+    levels: [{t: "SMM-фрилансер", pay: 0}]},
+  {id: "dev", t: "Разработчик", icon: "💻", part: false, kind: "salary", req: {it: 4}, gain: {it: 0.55}, stress: 1.0, layoff: 0.04,
+    nuance: "Высокие зарплаты и быстрый рост, но нужен навык IT. Можно работать удалённо — меньше устаёшь в дороге.",
+    levels: [{t: "Junior-разработчик", pay: 90000}, {t: "Middle-разработчик", pay: 170000, months: 14, req: {it: 6}}, {t: "Senior-разработчик", pay: 270000, months: 24, req: {it: 8}}, {t: "Тимлид", pay: 360000, months: 18, req: {it: 8, mgmt: 4}}]},
+  {id: "sales", t: "Менеджер по продажам B2B", icon: "📞", part: false, kind: "bonus", req: {sales: 3}, gain: {sales: 0.5, mgmt: 0.1}, stress: 1.15, layoff: 0.05,
+    nuance: "Оклад скромный, зато бонус может удвоить доход. В плохой месяц — только оклад. Нервно, но продажи — главный навык предпринимателя.",
+    levels: [{t: "Менеджер по продажам", pay: 55000}, {t: "Старший менеджер", pay: 80000, months: 10, req: {sales: 5}}, {t: "Руководитель отдела продаж", pay: 170000, months: 18, req: {sales: 6, mgmt: 4}}, {t: "Коммерческий директор", pay: 320000, months: 24, req: {sales: 8, mgmt: 6}}]},
+  {id: "analyst", t: "Финансовый аналитик в банке", icon: "🏦", part: false, kind: "salary", req: {fin: 4}, degree: true, gain: {fin: 0.5, it: 0.1}, stress: 1.0, layoff: 0.02,
+    nuance: "Нужен диплом вуза. Стабильно, редкие сокращения, ипотека и кредиты для сотрудников дешевле.",
+    levels: [{t: "Аналитик", pay: 110000}, {t: "Ведущий аналитик", pay: 175000, months: 16, req: {fin: 6}}, {t: "Начальник отдела", pay: 290000, months: 24, req: {fin: 7, mgmt: 5}}]},
+  {id: "retail", t: "Менеджер в сети магазинов", icon: "🏬", part: false, kind: "salary", req: {mgmt: 2}, gain: {mgmt: 0.45, sales: 0.2}, stress: 1.1, layoff: 0.03,
+    nuance: "Учишься управлять людьми, графиками и закупками. Хорошая школа перед своим бизнесом.",
+    levels: [{t: "Администратор", pay: 60000}, {t: "Управляющий магазином", pay: 95000, months: 10, req: {mgmt: 4}}, {t: "Региональный менеджер", pay: 190000, months: 24, req: {mgmt: 6}}]}
+];
+const INTENSITY = {low: {t: "На минималках", e: 0.6, perf: 0.6}, norm: {t: "Нормально", e: 1.0, perf: 1.0}, high: {t: "Выкладываться", e: 1.5, perf: 1.6}};
+
+// ---------- курсы ----------
+const COURSES = [
+  {id: "it1", t: "Основы программирования", cost: 30000, days: 60, gain: {it: 1.5}, req: {}},
+  {id: "it2", t: "Веб-разработка: продвинутый курс", cost: 90000, days: 120, gain: {it: 2.5}, req: {it: 2}},
+  {id: "it3", t: "Архитектура и системный дизайн", cost: 160000, days: 150, gain: {it: 2}, req: {it: 5}},
+  {id: "sales1", t: "Тренинг продаж", cost: 25000, days: 30, gain: {sales: 1.5}, req: {}},
+  {id: "sales2", t: "Переговоры и B2B-продажи", cost: 70000, days: 60, gain: {sales: 2}, req: {sales: 2}},
+  {id: "mkt1", t: "Интернет-маркетинг", cost: 45000, days: 60, gain: {mkt: 1.8}, req: {}},
+  {id: "mkt2", t: "Таргет и аналитика рекламы", cost: 80000, days: 90, gain: {mkt: 2, it: 0.5}, req: {mkt: 2}},
+  {id: "fin1", t: "Финансовая грамотность", cost: 15000, days: 30, gain: {fin: 1.5}, req: {}},
+  {id: "fin2", t: "Финансовый анализ бизнеса", cost: 110000, days: 150, gain: {fin: 2.5}, req: {fin: 3}},
+  {id: "mgmt1", t: "Управление командой", cost: 60000, days: 60, gain: {mgmt: 2}, req: {}},
+  {id: "mba", t: "MBA (вечерами, 2 года)", cost: 900000, days: 600, gain: {mgmt: 3, fin: 2, mkt: 1, sales: 1}, req: {mgmt: 3, age: 23}},
+  {id: "eng", t: "Английский до B2", cost: 50000, days: 180, gain: {it: 0.3, sales: 0.3}, req: {}, flag: "eng"}
+];
+
+// ---------- жизнь ----------
+const HOUSING = [
+  {id: "parents", t: "С родителями", cost: 0, en: 0.0, mood: 0.0, d: "Бесплатно. После 22 лет настроение понемногу падает."},
+  {id: "dorm", t: "Общежитие", cost: 3000, en: -0.1, mood: 0.02, student: true, d: "Дёшево и весело, только для студентов."},
+  {id: "room", t: "Комната", cost: 18000, en: 0.0, mood: 0.02, d: "Своё пространство за небольшие деньги."},
+  {id: "studio", t: "Студия", cost: 38000, en: 0.12, mood: 0.04, d: "Тихо и удобно: энергия восстанавливается лучше."},
+  {id: "flat", t: "Квартира в центре", cost: 80000, en: 0.25, mood: 0.07, d: "Близко ко всему: меньше дороги, больше сил."},
+  {id: "own", t: "Своя квартира", cost: 6000, en: 0.25, mood: 0.09, own: true, d: "Нужно купить (во вкладке «Инвестиции»). Платишь только коммуналку."}
+];
+const TRANSPORT = [
+  {id: "bus", t: "Общественный транспорт", buy: 0, month: 3000, courier: 1, en: 0, mood: 0, d: "Дёшево, но долго."},
+  {id: "bike", t: "Электровелосипед", buy: 45000, month: 500, courier: 1.3, en: 0.03, mood: 0.01, d: "Курьеру +30% к заказам."},
+  {id: "usedcar", t: "Подержанная машина", buy: 550000, month: 14000, courier: 1.8, en: 0.08, mood: 0.03, breaks: true, d: "Курьеру +80%. Иногда ломается."},
+  {id: "newcar", t: "Новая машина", buy: 2300000, month: 16000, courier: 1.8, en: 0.12, mood: 0.06, d: "Надёжно и приятно. Дешевеет на 15% в год."},
+  {id: "premium", t: "Премиум-авто", buy: 7000000, month: 35000, courier: 1.8, en: 0.15, mood: 0.12, d: "Статус. Дешевеет быстро."}
+];
+const PERKS = [
+  {id: "gym", t: "Спортзал", month: 3500, en: 0.15, mood: 0.02, d: "+энергия каждый день"},
+  {id: "psy", t: "Психолог раз в неделю", month: 12000, en: 0.05, mood: 0.08, d: "Настроение держится, меньше риск выгорания"},
+  {id: "clean", t: "Клининг", month: 9000, en: 0.08, mood: 0.02, d: "Экономит силы"}
+];
+
+// ---------- банки ----------
+const BANKS = {
+  people: {t: "Народный банк", kind: "consumer", rate: 0.16, max: m => m * 6, minRating: 560, term: [12, 24, 36], d: "Потребкредит. Нужен стабильный доход и рейтинг 560+."},
+  biz:    {t: "Деловой банк", kind: "business", rate: 0.14, max: (m, g) => 1500000 + 400000 * g.skills.fin + 300000 * g.biz.length, minRating: 600, term: [24, 36, 60], d: "Кредит на бизнес. Нужны рейтинг 600+ и навык финансов 2+ (бизнес-план) или уже работающий бизнес."},
+  mfo:    {t: "МФО «Быстроденьги»", kind: "mfo", rate: 2.9, max: () => 60000, minRating: 0, term: [1], d: "Деньги за 5 минут без проверок. Ставка 0,8% в день — это 290% годовых."},
+  mort:   {t: "Ипотека «Дом-банк»", kind: "mortgage", rate: 0.10, max: () => 0, minRating: 620, term: [240], d: "На покупку квартиры. Первый взнос от 20%, рейтинг 620+."}
+};
+
+// ---------- недвижимость ----------
+const FLATS = [
+  {id: "f1", t: "Студия в спальном районе", price: 5500000, rent: 30000},
+  {id: "f2", t: "Однушка у метро", price: 8500000, rent: 45000},
+  {id: "f3", t: "Двушка в новом ЖК", price: 13000000, rent: 65000},
+  {id: "f4", t: "Апартаменты в центре (посуточно)", price: 16000000, rent: 120000, daily: true}
+];
+
+// ---------- бизнесы ----------
+const S12 = a => a; // сезонность по месяцам (янв…дек)
+const BIZ = {
+  coffee: {t: "Кофейня", icon: "☕", mgr: 85000, open: 900000, check: 290, base: 72, cogs: 0.32, perStaff: 75, staffPay: 55000, util: 40000, rampDays: 180,
+    season: S12([1.05,1.05,1.0,1.0,0.95,0.88,0.85,0.88,1.0,1.05,1.08,1.12]), franchise: {fee: 450000, royalty: 0.06, boost: 1.2},
+    d: "Высокая маржа, всё решает поток людей и сервис. Летом спрос ниже. Нужна хорошая кофемашина.",
+    equip: {t: "Кофемашина и гриндеры", used: 260000, new: 750000, lease: 34000},
+    locs: [
+      {id: "center", t: "Центр, первая линия", rent: 190000, traffic: 1.6, weekend: 0.9, d: "Огромный поток, огромная аренда."},
+      {id: "mall", t: "Торговый центр", rent: 140000, revPct: 0.05, traffic: 1.3, weekend: 1.35, d: "Стабильно и в выходные пик, но ТЦ берёт ещё 5% выручки."},
+      {id: "uni", t: "Рядом с университетом", rent: 85000, traffic: 1.35, weekend: 0.5, summer: 0.35, d: "Студенты в будни — отлично, летом почти пусто."},
+      {id: "district", t: "Спальный район", rent: 65000, traffic: 0.78, weekend: 1.1, loyal: 1.5, d: "Дёшево. Поток небольшой, но постоянные гости копятся быстрее."},
+      {id: "park", t: "Набережная (сезонная)", rent: 55000, traffic: 1.0, weekend: 1.5, seasonal: true, d: "С мая по сентябрь — толпы, зимой почти никого. Аренда дешёвая."}],
+    up: {design: "Интерьер, в который хочется вернуться", menu: "Десерты и авторские напитки", loyal: "Карта лояльности", delivery: "Доставка и самовывоз", crm: "Касса и учёт"}},
+  shawarma: {t: "Стрит-фуд (шаурма)", icon: "🌯", mgr: 65000, open: 380000, check: 260, base: 62, cogs: 0.38, perStaff: 120, staffPay: 50000, util: 25000, rampDays: 120,
+    season: S12([0.92,0.92,0.97,1.0,1.05,1.08,1.1,1.08,1.02,1.0,0.95,0.95]), franchise: {fee: 300000, royalty: 0.05, boost: 1.25},
+    d: "Дешёвый старт, быстро окупается при хорошем месте. Проверки СЭС — постоянный риск.",
+    equip: {t: "Гриль, холодильники, вытяжка", used: 130000, new: 320000, lease: 15000},
+    locs: [
+      {id: "metro", t: "У станции метро", rent: 115000, traffic: 1.7, weekend: 0.8, d: "Поток огромный, конкуренты рядом."},
+      {id: "market", t: "Рынок", rent: 50000, traffic: 1.1, weekend: 1.5, d: "Пик в выходные."},
+      {id: "district", t: "Спальный район", rent: 35000, traffic: 0.8, weekend: 1.1, loyal: 1.4, d: "Мало людей, мало аренда."},
+      {id: "beach", t: "Пляж и парк (сезонная)", rent: 28000, traffic: 1.0, weekend: 1.6, seasonal: true, d: "Летом золото, зимой — тишина."}],
+    up: {design: "Новый киоск и вывеска", menu: "Расширенное меню", loyal: "Комбо и скидки постоянным", delivery: "Доставка через агрегаторы", crm: "Касса и учёт продуктов"}},
+  carwash: {t: "Автомойка самообслуживания", icon: "🚗", mgr: 70000, open: 1400000, check: 300, base: 32, cogs: 0.13, perStaff: 140, staffPay: 45000, util: 95000, rampDays: 150,
+    season: S12([1.2,1.1,1.35,1.4,1.1,0.9,0.85,0.85,1.0,1.2,1.3,1.2]), franchise: {fee: 500000, royalty: 0.05, boost: 1.15},
+    d: "Пик — весной и осенью в слякоть. Оборудование дорогое и ломается. Персонала почти не нужно.",
+    equip: {t: "Моечные посты и водоочистка", used: 900000, new: 2300000, lease: 98000},
+    locs: [
+      {id: "highway", t: "У выезда на трассу", rent: 120000, traffic: 1.5, weekend: 1.3, d: "Много машин, дорогая земля."},
+      {id: "district", t: "Спальный район", rent: 60000, traffic: 1.0, weekend: 1.4, loyal: 1.3, d: "Жители моют машины по выходным."},
+      {id: "garages", t: "Гаражный кооператив", rent: 28000, traffic: 0.65, weekend: 1.4, d: "Дёшево, но далеко от потока."}],
+    up: {design: "Тёплые боксы на зиму", menu: "Пылесосы, химчистка, воск", loyal: "Абонементы для таксопарков", delivery: "Приложение с оплатой", crm: "Автоматизация оплаты"}},
+  shop: {t: "Интернет-магазин на маркетплейсе", icon: "📦", mgr: 60000, open: 150000, check: 1500, base: 22, cogs: 0.45, perStaff: 70, staffPay: 42000, util: 8000, rampDays: 200, online: true, fee: 0.25,
+    season: S12([0.8,0.85,1.0,0.95,0.95,0.9,0.9,0.95,1.0,1.05,1.45,1.6]), mktK: 1.6,
+    d: "Без аренды магазина, но нужны деньги на закупку товара. Маркетплейс берёт 25% (комиссия и логистика). Ноябрь–декабрь — пик.",
+    equip: {t: "Ноутбук, принтер этикеток, фото", used: 40000, new: 120000, lease: 6000},
+    locs: [
+      {id: "home", t: "Дома (кладовка)", rent: 0, traffic: 1.0, cap: 25, d: "Бесплатно, но больше 25 заказов в день не упакуешь."},
+      {id: "storage", t: "Мини-склад", rent: 35000, traffic: 1.0, d: "Место для роста и сотрудников."},
+      {id: "fulfil", t: "Фулфилмент-оператор", rent: 0, perOrder: 90, traffic: 1.1, noStaff: true, d: "Склад и упаковку делают за тебя: 90 ₽ с заказа, персонал не нужен."}],
+    up: {design: "Профессиональные фото и инфографика", menu: "Новые товары в линейке", loyal: "Отзывы и рейтинг магазина", delivery: "Выход на второй маркетплейс", crm: "Аналитика остатков"}},
+  it: {t: "IT-студия", icon: "🖥", mgr: 130000, open: 200000, check: 0, base: 0, cogs: 0.05, perStaff: 1, staffPay: 140000, util: 10000, rampDays: 120, studio: true, req: {it: 4},
+    season: S12([0.75,0.95,1.05,1.05,1.0,0.9,0.85,0.9,1.05,1.1,1.1,1.15]),
+    d: "Делаешь сайты и приложения на заказ. Главное — разработчики и поток заказов. Клиенты платят с задержкой ~месяц. Нужен IT 4+ у тебя или соучредителя.",
+    equip: {t: "Компьютеры и лицензии", used: 150000, new: 400000, lease: 18000},
+    locs: [
+      {id: "remote", t: "Удалёнка", rent: 0, traffic: 0.9, d: "Без аренды, но команда работает чуть медленнее."},
+      {id: "cowork", t: "Коворкинг", rent: 45000, traffic: 1.0, d: "Нормальный вариант для старта."},
+      {id: "office", t: "Офис в бизнес-центре", rent: 140000, traffic: 1.2, d: "Клиенты больше доверяют — крупнее заказы."}],
+    up: {design: "Сильное портфолио", menu: "Новые услуги (приложения, ИИ)", loyal: "Поддержка клиентов по подписке", delivery: "Отдел продаж", crm: "Трекер задач и автоматизация"}},
+  barber: {t: "Барбершоп", icon: "💈", mgr: 75000, open: 750000, check: 1500, base: 19, cogs: 0.06, perStaff: 11, staffPay: 0, staffPct: 0.45, util: 30000, rampDays: 240,
+    season: S12([0.9,0.95,1.0,1.0,1.05,1.0,0.95,0.95,1.05,1.05,1.0,1.15]), franchise: {fee: 400000, royalty: 0.06, boost: 1.2},
+    d: "Мастера получают 45% от выручки — зарплатного фонда нет, но хорошие мастера уходят к конкурентам. Постоянные клиенты — всё.",
+    equip: {t: "Кресла, мойки, инструмент", used: 160000, new: 420000, lease: 19000},
+    locs: [
+      {id: "center", t: "Центр", rent: 150000, traffic: 1.4, weekend: 1.2, d: "Дорого, но платёжеспособные клиенты."},
+      {id: "mall", t: "Торговый центр", rent: 120000, revPct: 0.05, traffic: 1.25, weekend: 1.4, d: "Поток стабильный, ТЦ берёт 5%."},
+      {id: "district", t: "Спальный район", rent: 55000, traffic: 0.9, weekend: 1.2, loyal: 1.6, d: "Постоянные клиенты копятся быстро."}],
+    up: {design: "Атмосферный интерьер", menu: "Бритьё, уход, косметика", loyal: "Онлайн-запись и абонементы", delivery: "Свой бренд косметики", crm: "CRM и напоминания клиентам"}},
+  pvz: {t: "Пункт выдачи заказов", icon: "📮", mgr: 55000, open: 420000, check: 32, base: 320, cogs: 0.0, perStaff: 300, staffPay: 45000, util: 15000, rampDays: 210, pvz: true,
+    season: S12([0.85,0.85,0.95,0.95,0.95,0.9,0.9,0.95,1.0,1.05,1.3,1.45]), franchise: {fee: 0, royalty: 0, boost: 1.0},
+    d: "Платят за каждую посылку. Маржа маленькая, но спрос стабилен. Маркетплейс может поменять тарифы и выписать штраф.",
+    equip: {t: "Стеллажи, сканеры, примерочные", used: 60000, new: 160000, lease: 7500},
+    locs: [
+      {id: "district", t: "Спальный район", rent: 55000, traffic: 1.0, d: "Классика: люди забирают у дома."},
+      {id: "newzhk", t: "Новый ЖК (заселяется)", rent: 40000, traffic: 0.55, grow: true, d: "Сначала пусто, но за два года поток растёт почти втрое."},
+      {id: "center", t: "Центр", rent: 120000, traffic: 1.15, d: "Дорого: посылки забирают у дома, а не в центре."}],
+    up: {design: "Ремонт по стандарту (бонус от площадки)", menu: "Примерочные и возвраты", loyal: "Высокий рейтинг пункта", delivery: "Второй маркетплейс", crm: "Быстрые сканеры и учёт"}}
+};
+const UP_KEYS = ["design", "menu", "loyal", "delivery", "crm"];
+const UP_COST = {design: [200000, 500000, 1200000], menu: [100000, 300000, 700000], loyal: [50000, 150000, 400000], delivery: [80000, 250000, 600000], crm: [60000, 200000, 450000]};
+const UP_EFFECT = {design: "репутация +", menu: "средний чек +8%", loyal: "постоянные клиенты +5%", delivery: "поток +8%", crm: "расходы на персонал −8%, меньше воровства"};
+const PAY_LVL = {low: {t: "Ниже рынка", k: 0.85, rep: -0.08, quit: 3}, mkt: {t: "По рынку", k: 1.0, rep: 0, quit: 1}, high: {t: "Выше рынка", k: 1.2, rep: 0.07, quit: 0.4}};
+const MANAGER_PAY = 95000;
+
+// ---------- цели ----------
+const QUESTS = [
+  {id: "q_job", t: "Найти первую работу или подработку", xp: 50, ok: g => !!g.job},
+  {id: "q_cushion", t: "Подушка безопасности: 100 тыс. ₽ свободных денег", xp: 60, ok: g => g.cash + g.deposit >= 100000},
+  {id: "q_course", t: "Пройти первый курс", xp: 50, ok: g => g.coursesDone.length > 0},
+  {id: "q_invest", t: "Вложить в фонд акций 100 тыс. ₽", xp: 60, ok: g => g.stockVal() >= 100000},
+  {id: "q_biz", t: "Открыть свой первый бизнес", xp: 120, ok: g => g.biz.length > 0},
+  {id: "q_plus", t: "Месяц, когда бизнес заработал больше 100 тыс. ₽", xp: 120, ok: g => g.flags.bizMonth100},
+  {id: "q_rating", t: "Кредитный рейтинг 700+", xp: 80, ok: g => g.rating >= 700},
+  {id: "q_1m", t: "Капитал 1 млн ₽", xp: 100, ok: g => g.netWorth() >= 1e6},
+  {id: "q_team", t: "Команда из 5 сотрудников", xp: 100, ok: g => g.biz.reduce((a, b) => a + b.staff + (b.manager ? 1 : 0), 0) >= 5},
+  {id: "q_two", t: "Два бизнеса одновременно", xp: 150, ok: g => g.biz.length >= 2},
+  {id: "q_flat", t: "Купить квартиру", xp: 150, ok: g => g.flats.length > 0 || g.ownHome},
+  {id: "q_passive", t: "Пассивный доход 100 тыс. ₽ в месяц", xp: 200, ok: g => g.passiveMonth() >= 100000},
+  {id: "q_10m", t: "Капитал 10 млн ₽", xp: 200, ok: g => g.netWorth() >= 1e7},
+  {id: "q_manager", t: "Нанять управляющего", xp: 80, ok: g => g.biz.some(b => b.manager)},
+  {id: "q_50m", t: "Капитал 50 млн ₽", xp: 300, ok: g => g.netWorth() >= 5e7},
+  {id: "q_empire", t: "Империя: 3 бизнеса и капитал 100 млн ₽", xp: 500, ok: g => g.biz.length >= 3 && g.netWorth() >= 1e8}
+];
+const TITLES = [[0, "Студент"], [3e5, "Стажёр"], [1e6, "Специалист"], [3e6, "Предприниматель"], [1e7, "Владелец сети"], [3e7, "Инвестор"], [1e8, "Магнат"], [3e8, "Император"]];
+// ===================== ДВИЖОК =====================
+let G = null;
+const RNG = makeRng(null);
+const U = () => RNG.u();
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const dateOf = day => new Date(START.getTime() + day * 864e5);
+const ageOf = day => 18 + Math.floor(day / 365.25);
+const jobOf = () => G.job ? JOBS.find(j => j.id === G.job.id) : null;
+const levelOf = () => G.job ? jobOf().levels[G.job.level] : null;
+const housingOf = () => HOUSING.find(h => h.id === G.housing);
+const transportOf = () => TRANSPORT.find(t => t.id === G.transport);
+const isStudent = () => G.edu !== "none" && G.day < EDU[G.edu].years * 365;
+const meetsReq = req => Object.entries(req || {}).every(([k, v]) => k === "age" ? ageOf(G.day) >= v : G.skills[k] >= v);
+const locOf = b => BIZ[b.type].locs.find(l => l.id === b.loc);
+
+function money(x, short) {
+  if (!isFinite(x)) return "—";
+  const a = Math.abs(x), sg = x < 0 ? "−" : "";
+  if (a >= 1e9) return sg + (a / 1e9).toLocaleString("ru-RU", {maximumFractionDigits: 2}) + " млрд ₽";
+  if (a >= 1e6) return sg + (a / 1e6).toLocaleString("ru-RU", {maximumFractionDigits: a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2}) + " млн ₽";
+  if (a >= 1e4 || short) return sg + Math.round(a / 1e3).toLocaleString("ru-RU") + " тыс. ₽";
+  return sg + Math.round(a).toLocaleString("ru-RU") + " ₽";
+}
+function dateStr(day, withDow) { const d = dateOf(day); return (withDow ? DOW[d.getDay()] + ", " : "") + d.getDate() + " " + MONTHS_G[d.getMonth()] + " " + d.getFullYear(); }
+
+// ---------- методы состояния (восстанавливаются после загрузки) ----------
+const METHODS = {
+  stockVal() { return this.units * this.idx; },
+  cryptoVal() { return this.cunits * this.cidx; },
+  bizValue(b) {
+    const h = b.hist.slice(-6), avg = h.length ? h.reduce((a, x) => a + x, 0) / h.length : 0;
+    const eq = b.equip.mode === "lease" ? 0 : BIZ[b.type].equip[b.equip.mode] * Math.max(0.15, 1 - b.equip.age / 1825) * 0.6;
+    return Math.max(0, avg) * 12 * (b.age > 90 ? 1 : 0.5) + eq;
+  },
+  debt() { return this.loans.reduce((a, l) => a + l.principal, 0); },
+  netWorth() {
+    return this.cash + this.deposit + this.stockVal() + this.cryptoVal() + this.flats.reduce((a, f) => a + f.value, 0) +
+      (this.ownHome ? this.ownHome.value : 0) + this.carValue + this.biz.reduce((a, b) => a + this.bizValue(b), 0) - this.debt();
+  },
+  passiveMonth() {
+    const flats = this.flats.reduce((a, f) => a + f.rent * 0.85, 0);
+    const mgd = this.biz.filter(b => b.manager && !b.ownerWorks).reduce((a, b) => a + Math.max(0, b.hist.length ? b.hist[b.hist.length - 1] : 0), 0);
+    return flats + mgd + this.deposit * 0.035 / 12;
+  }
+};
+function attach(g) { Object.assign(g, METHODS); return g; }
+
+function newGame(name, diff, edu) {
+  const g = {
+    name, diff, edu, day: 0, cash: DIFF[diff].start, deposit: 0, units: 0, idx: 100, cunits: 0, cidx: 100,
+    regime: null, regimeDays: 0, depBonus: 0, depBonusDays: 0,
+    energy: 85, mood: 65, skills: {sales: 1, mgmt: 0.5, fin: 0.5, it: edu === "uni_it" ? 1.5 : 0.5, mkt: 0.5}, degree: false,
+    job: null, apps: [], course: null, coursesDone: [], housing: "parents", transport: "bus", perks: [], lifestyle: "norm",
+    carValue: 0, ownHome: null, flats: [], loans: [], rating: 500, lateStreak: 0,
+    biz: [], bizSeq: 0, sick: 0, vacation: 0,
+    log: [], news: [], hist: [{day: 0, nw: DIFF[diff].start}], quests: [], achievements: [], xp: 0,
+    flags: {}, stats: {earnedJob: 0, earnedBiz: 0, earnedInvest: 0, spentLife: 0, interest: 0, bizOpened: 0, bizClosed: 0},
+    month: {inc: 0, exp: 0}, lastMonth: {inc: 0, exp: 0}, speed: 0, done: false
+  };
+  attach(g);
+  return g;
+}
+
+// ---------- лента ----------
+function news(text, tone, silent) {
+  G.news.unshift({day: G.day, text, tone: tone || ""});
+  if (G.news.length > 120) G.news.length = 120;
+  if (!silent && typeof toast === "function") toast(text, tone);
+}
+function logBig(title, text) { G.log.unshift({day: G.day, title, text}); if (G.log.length > 300) G.log.length = 300; }
+function earn(x, kind) { G.cash += x; G.month.inc += x; if (kind) G.stats[kind] += x; }
+function spend(x, kind) { G.cash -= x; G.month.exp += x; if (kind) G.stats[kind] = (G.stats[kind] || 0) + x; }
+
+// ---------- один день ----------
+function tick() {
+  if (G.done) return;
+  const d = dateOf(G.day), dom = d.getDate(), m = d.getMonth();
+  if (dom === 1 && G.day > 0) monthly(d);
+  personalDay(d);
+  jobDay(d);
+  for (const b of G.biz.slice()) bizDay(b, d);
+  marketDay();
+  if (G.cash < 0) cashGap();
+  G.day++;
+  if (G.day % 7 === 0) checkQuests();
+  rollEvents(dateOf(G.day));
+  if (G.day >= TOTAL_DAYS) { G.done = true; G.hist.push({day: G.day, nw: G.netWorth()}); }
+}
+
+function personalDay(d) {
+  const H = housingOf(), T = transportOf();
+  let e = 1.05 + H.en + T.en, mood = (62 - G.mood) * 0.01 + H.mood + T.mood;
+  for (const p of G.perks) { const P = PERKS.find(x => x.id === p); e += P.en; mood += P.mood; }
+  if (isStudent()) {
+    const E = EDU[G.edu]; e -= E.drain;
+    for (const [k, v] of Object.entries(E.gain)) G.skills[k] = Math.min(10, G.skills[k] + v / 365);
+  } else if (G.edu !== "none" && !G.degreeDone) {
+    G.degreeDone = true; G.degree = EDU[G.edu].degree;
+    logBig("Учёба окончена", EDU[G.edu].t + " — позади." + (G.degree ? " Диплом открывает новые вакансии." : ""));
+    news("🎓 Учёба окончена! Можно выходить на полный рабочий день.", "good");
+  }
+  if (G.course) {
+    e -= 0.28;
+    const C = COURSES.find(c => c.id === G.course.id);
+    for (const [k, v] of Object.entries(C.gain)) G.skills[k] = Math.min(10, G.skills[k] + v / C.days);
+    if (G.day >= G.course.end) {
+      G.coursesDone.push(C.id); if (C.flag) G.flags[C.flag] = true; G.course = null;
+      news("📜 Курс «" + C.t + "» пройден.", "good"); logBig("Курс пройден", C.t);
+    }
+  }
+  for (const b of G.biz) {
+    if (b.ownerWorks) e -= 0.65 / (b.partner && b.partner.kind === "friend" ? 1.6 : 1);
+    if (!b.manager) e -= 0.2;
+  }
+  if (G.housing === "parents" && ageOf(G.day) >= 22) mood -= 0.06;
+  if (G.lifestyle === "eco") mood -= 0.04; if (G.lifestyle === "rich") mood += 0.06;
+  if (G.energy < 25) mood -= 0.12;
+  if (G.mood < 35) e -= 0.4 * (35 - G.mood) / 35;
+  if (G.vacation > 0) { G.vacation--; e += 3; mood += 0.6; }
+  if (G.sick > 0) { G.sick--; e += 2.5; }
+  G.energy = clamp(G.energy + e, 0, 100); G.mood = clamp(G.mood + mood, 0, 100);
+  if (G.energy <= 0 && G.sick === 0) {
+    G.sick = 14; G.energy = 45; G.mood = clamp(G.mood - 15, 0, 100); G.flags.burnout = (G.flags.burnout || 0) + 1;
+    pushEvent({t: "Выгорание", x: "Ты работал на износ, и организм сказал «стоп». Две недели больничного: работа платит 60%, бизнесы без тебя.",
+      ch: [{l: "Восстанавливаться", f: () => "Ты взял паузу. Энергия восстановится."}]});
+  }
+  // машина дешевеет и иногда ломается
+  if (G.carValue > 0) G.carValue *= 1 - (G.transport === "premium" ? 0.2 : 0.14) / 365;
+  if (T.breaks && U() < 0.0016) { const c = 25000 + U() * 50000; spend(c, "spentLife"); news("🔧 Машина сломалась: ремонт " + money(c) + ".", "bad"); }
+}
+
+function jobDay(d) {
+  // отклики на вакансии
+  G.apps = G.apps.filter(a => {
+    if (G.day < a.day) return true;
+    const J = JOBS.find(j => j.id === a.id);
+    if (U() < a.chance) {
+      pushEvent({t: "Тебя зовут на работу!", x: J.icon + " " + J.levels[0].t + ": " + jobPayText(J) + ". " + J.nuance,
+        ch: [{l: "Выйти на работу", f: () => { startJob(J.id); return "Ты вышел на новую работу."; }},
+          {l: "Отказаться", f: () => "Ты отказался от предложения."}]});
+    } else news("✉️ Отказ: «" + J.t + "». Подтяни навыки и попробуй ещё.", "bad");
+    return false;
+  });
+  if (!G.job) return;
+  const J = jobOf(), L = levelOf(), I = INTENSITY[G.job.intensity], part = isStudent() && J.part;
+  const hours = part ? 0.5 : 1, sickK = G.sick > 0 ? 0 : 1, eK = G.energy < 20 ? 0.6 : 1;
+  G.energy = clamp(G.energy - J.stress * I.e * (part ? 0.55 : 0.9) * (G.sick > 0 || G.vacation > 0 ? 0 : 1), 0, 100);
+  for (const [k, v] of Object.entries(J.gain)) G.skills[k] = Math.min(10, G.skills[k] + v * I.perf * hours / 365);
+  const dom = d.getDate();
+  if (J.kind === "piece") {
+    const days = {low: 3, norm: 5, high: 6.3}[G.job.intensity] / 7;
+    if (sickK && G.vacation === 0 && U() < days) earn(2300 * transportOf().courier * eK * RNG.logn(0, 0.2), "earnedJob");
+  } else if (J.kind === "freelance") {
+    if (sickK && U() < 0.045 * (1 + 0.15 * G.skills.mkt) * I.perf * hours) {
+      const v = (12000 + U() * 45000) * (1 + 0.12 * G.skills.mkt); earn(v, "earnedJob"); news("📱 Новый заказ на SMM: +" + money(v) + ".", "good");
+    }
+  } else {
+    if (dom === 10 || dom === 25) earn(L.pay * (G.job.k || 1) * hours * 0.87 / 2 * (G.sick > 0 ? 0.6 : 1) * (G.flags.eng && J.id === "dev" ? 1.15 : 1), "earnedJob");
+    if (J.kind === "tips" && sickK && G.vacation === 0 && U() < 5 / 7) earn(330 * (1 + 0.15 * G.skills.sales) * hours * Math.sqrt(I.perf) * RNG.logn(0, 0.3), "earnedJob");
+  }
+}
+function jobPayText(J) {
+  if (J.kind === "piece") return "≈ 2 300 ₽ за смену";
+  if (J.kind === "freelance") return "заказы 12–60 тыс. ₽";
+  return money(J.levels[0].pay) + " в месяц" + (J.kind === "bonus" ? " + бонусы" : J.kind === "tips" ? " + чаевые" : "");
+}
+function startJob(id) {
+  G.job = {id, level: 0, start: G.day, months: 0, intensity: "norm", perf: 0};
+  logBig("Новая работа", JOBS.find(j => j.id === id).levels[0].t);
+}
+function applyJob(id) {
+  const J = JOBS.find(j => j.id === id);
+  const skillSum = Object.keys(J.req).reduce((a, k) => a + (G.skills[k] - J.req[k]), 0);
+  const chance = clamp(0.55 + 0.08 * skillSum + (G.degree ? 0.1 : 0) + (G.mood - 50) / 400, 0.15, 0.95);
+  G.apps.push({id, day: G.day + 3 + Math.floor(U() * 9), chance});
+  news("📨 Отклик отправлен: «" + J.t + "». Ответ — в течение пары недель.");
+}
+
+// ---------- месяц ----------
+function monthly(d) {
+  const m = d.getMonth();
+  // жизнь
+  const H = housingOf(), T = transportOf(), student = isStudent();
+  const base = (G.housing === "parents" ? 9000 : 26000) * {eco: 0.75, norm: 1, rich: 1.8}[G.lifestyle];
+  const life = H.cost + T.month + base + G.perks.reduce((a, p) => a + PERKS.find(x => x.id === p).month, 0);
+  spend(life, "spentLife");
+  if (student) earn(G.housing === "parents" ? 8000 : 12000, "parents");
+  // бонусы по работе
+  if (G.job) {
+    const J = jobOf(), L = levelOf(), I = INTENSITY[G.job.intensity];
+    G.job.months++;
+    if (J.kind === "bonus") {
+      const b = L.pay * (J.id === "sales" ? 0.9 : 0.4) * (0.15 + 0.12 * G.skills.sales) * I.perf * RNG.logn(0, 0.35) * (isStudent() && J.part ? 0.5 : 1);
+      earn(b * 0.87, "earnedJob");
+    }
+    // повышение
+    const next = J.levels[G.job.level + 1];
+    if (next && G.job.months >= next.months && meetsReq(next.req) && U() < 0.22 * I.perf && !(isStudent() && J.part && G.job.level >= 1)) {
+      pushEvent({t: "Предлагают повышение", x: "Тебе предлагают должность «" + next.t + "» с окладом " + money(next.pay) + ". Ответственности и усталости станет больше.",
+        ch: [{l: "Принять", f: () => { G.job.level++; G.job.months = 0; logBig("Повышение", next.t); return "Теперь ты — " + next.t + "."; }},
+          {l: "Пока отказаться", f: () => "Ты остался на прежней должности."}]});
+    }
+    // сокращение
+    const crisis = G.regime === "crash" ? 2.5 : 1;
+    if (U() < J.layoff / 12 * DIFF[G.diff].bad * crisis * {low: 2, norm: 1, high: 0.5}[G.job.intensity]) {
+      const sev = L.pay;
+      earn(sev * 0.87, "earnedJob");
+      news("📉 Тебя сократили. Выходное пособие: " + money(sev * 0.87) + ".", "bad"); logBig("Сокращение", J.levels[G.job.level].t);
+      G.job = null;
+    }
+  }
+  // кредиты
+  for (const l of G.loans.slice()) payLoan(l);
+  G.loans = G.loans.filter(l => l.principal > 1);
+  // вклад
+  const di = G.deposit * (0.035 + G.depBonus) / 12; G.deposit += di; G.stats.earnedInvest += di;
+  if (G.depBonusDays > 0) { G.depBonusDays -= 30; if (G.depBonusDays <= 0) G.depBonus = 0; }
+  // квартиры
+  for (const f of G.flats) {
+    f.value *= 1 + 0.012 / 12 + RNG.normal(0, 0.01);
+    if (f.vacant > 0) { f.vacant--; continue; }
+    const r = f.rent * (FLATS.find(x => x.id === f.id).daily ? RNG.logn(0, 0.25) * (m >= 5 && m <= 7 ? 1.3 : 0.9) : 1);
+    earn(r * 0.85, "earnedInvest");
+  }
+  if (G.ownHome) G.ownHome.value *= 1 + 0.012 / 12;
+  // бизнесы: итоги месяца
+  for (const b of G.biz) {
+    let p = b.mstat.profit;
+    if (b.partner) {
+      if (p > 0) { const share = p * b.partner.share; spend(share); G.stats.earnedBiz -= share; p -= share; }
+      else if (b.partner.kind === "friend") { const cover = -p * b.partner.share; earn(cover); p += cover; }
+    }
+    b.hist.push(p); if (b.hist.length > 24) b.hist.shift();
+    b.last = Object.assign({}, b.mstat, {owner: p});
+    if (p >= 100000) G.flags.bizMonth100 = true;
+    b.mstat = {rev: 0, cost: 0, profit: 0, cust: 0, lost: 0};
+    if (b.equip.mode === "lease" && b.equip.leaseLeft > 0) { b.equip.leaseLeft--; if (b.equip.leaseLeft === 0) news("✅ " + b.name + ": лизинг выплачен, оборудование твоё.", "good"); }
+    if (BIZ[b.type].studio) b.util = clamp(b.util + RNG.normal(0.02 * (b.rep - 1) * 10 + 0.015 * Math.log1p(b.marketing / 20000), 0.12), 0.25, 1.0);
+  }
+  // история капитала
+  G.hist.push({day: G.day, nw: G.netWorth()});
+  G.lastMonth = G.month; G.month = {inc: 0, exp: 0};
+  const nw = G.netWorth();
+  news("🗓 Итоги: " + MONTHS[(m + 11) % 12] + " — доходы " + money(G.lastMonth.inc, 1) + ", расходы " + money(G.lastMonth.exp, 1) + ". Капитал " + money(nw) + ".", "", true);
+  if (typeof saveGame === "function") saveGame();
+}
+
+function payLoan(l) {
+  const B = BANKS[l.bank];
+  if (l.bank === "mfo") {
+    l.days = (l.days || 0) + 30;
+    const due = l.principal * 1.24;
+    if (G.cash >= due) { spend(due, "interest"); G.stats.interest += due - l.principal; l.principal = 0; news("💸 Долг МФО закрыт: отдал " + money(due) + ".", "bad"); }
+    else {
+      l.orig = l.orig || l.principal / 1.0;
+      l.principal = Math.min(l.principal * 1.24, l.orig * 2.3); G.rating = clamp(G.rating - 30, 300, 850);
+      if (l.principal >= l.orig * 2.3 - 1) { l.bank = "people"; l.rate = 0.2; l.months = 24; l.pay = annuity(l.principal, 0.2, 24); news("⚠️ МФО продала твой долг коллекторам: " + money(l.principal) + ", платить по " + money(l.pay) + " в месяц.", "bad"); }
+      else news("⚠️ Не хватило денег на МФО: долг вырос до " + money(l.principal) + ".", "bad");
+    }
+    return;
+  }
+  const int = l.principal * l.rate / 12;
+  let pay = Math.min(l.pay, l.principal + int);
+  if (G.cash < pay && G.deposit > 0) { const t = Math.min(G.deposit, pay - G.cash); G.deposit -= t; G.cash += t; }
+  if (G.cash >= pay) {
+    spend(pay); G.stats.interest += int; l.principal -= pay - int; l.months--; G.rating = clamp(G.rating + 3, 300, 850); G.lateStreak = 0;
+    if (l.principal < 1) { news("🎉 Кредит «" + B.t + "» полностью погашен.", "good"); logBig("Кредит погашен", B.t); }
+  } else {
+    l.principal += int + pay * 0.05; G.rating = clamp(G.rating - 35, 300, 850); G.lateStreak++;
+    news("⚠️ Просрочка по кредиту «" + B.t + "»: штраф и минус к рейтингу.", "bad");
+    if (G.lateStreak >= 3) pushEvent({t: "Звонят коллекторы", x: "Три месяца просрочек. Банк передал долг коллекторам: нервы, звонки и угроза суда.",
+      ch: [{l: "Продать активы и закрыть долг", d: "Продадим акции и вклад", f: () => { const v = G.stockVal() + G.deposit; G.cash += G.units * G.idx * 0.997 + G.deposit; G.units = 0; G.deposit = 0; G.lateStreak = 0; return "Ты продал активы на " + money(v) + ", чтобы гасить долги."; }},
+        {l: "Тянуть дальше", d: "Настроение −20, рейтинг −50", f: () => { G.mood -= 20; G.rating = clamp(G.rating - 50, 300, 850); return "Звонки не прекращаются…"; }}]});
+  }
+}
+function annuity(P, r, n) { const i = r / 12; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+function takeLoan(bank, amount, months, rate) {
+  const B = BANKS[bank], r = rate || B.rate;
+  const l = {id: "L" + G.day + "_" + Math.floor(U() * 1e4), bank, principal: amount, orig: amount, rate: r, months, pay: bank === "mfo" ? 0 : annuity(amount, r, months)};
+  G.loans.push(l); G.cash += amount;
+  if (bank === "mfo") { G.rating = clamp(G.rating - 20, 300, 850); G.flags.mfo = true; }
+  logBig("Кредит", B.t + ": " + money(amount) + (bank === "mfo" ? "" : " на " + months + " мес."));
+  return l;
+}
+function creditLimit(bank) {
+  const B = BANKS[bank];
+  const income = G.lastMonth.inc || (G.job ? levelOf().pay * 0.87 : 0);
+  return Math.max(0, B.max(income, G) * clamp((G.rating - 450) / 300, 0.2, 1.3));
+}
+
+// ---------- кассовый разрыв ----------
+function cashGap() {
+  if (G.deposit > 0) { const t = Math.min(G.deposit, -G.cash + 1000); G.deposit -= t; G.cash += t; news("🏦 Не хватило денег на карте — взяли " + money(t) + " со вклада."); }
+  if (G.cash >= 0) return;
+  if (G.units > 0) { const need = -G.cash + 5000, sell = Math.min(G.units, need / G.idx / 0.997); G.units -= sell; G.cash += sell * G.idx * 0.997; news("📉 Кассовый разрыв: пришлось продать акции на " + money(sell * G.idx) + ".", "bad"); }
+  if (G.cash >= 0) return;
+  if (!G.flags.gapOpen) {
+    G.flags.gapOpen = true;
+    const lim = creditLimit("people");
+    pushEvent({t: "Кассовый разрыв", x: "Деньги закончились: " + money(G.cash) + " на счёте. Платить зарплаты и аренду нечем. Нужно срочно решать.",
+      ch: [
+        lim > -G.cash ? {l: "Кредит в «Народном банке»", d: "До " + money(lim) + " под 16% на 2 года", f: () => { takeLoan("people", Math.min(lim, -G.cash + 50000), 24); G.flags.gapOpen = false; return "Банк выдал кредит. Разрыв закрыт — но теперь есть долг."; }} : null,
+        {l: "Взять в МФО за 5 минут", d: "До 60 тыс. ₽, 0,8% в день", f: () => { takeLoan("mfo", Math.min(60000, -G.cash + 10000), 1); G.flags.gapOpen = false; return "Деньги пришли мгновенно. Но через месяц отдать придётся на 24% больше."; }},
+        G.biz.length ? {l: "Закрыть самый убыточный бизнес", d: "Оборудование продадим за 40%", f: () => { const b = G.biz.slice().sort((a, c) => (a.hist.at(-1) || 0) - (c.hist.at(-1) || 0))[0]; closeBiz(b, 0.4); G.flags.gapOpen = false; return "Ты закрыл «" + b.name + "»."; }} : null,
+        {l: "Занять у родителей", d: "Настроение −10", f: () => { G.cash += -G.cash + 30000; G.mood -= 10; G.flags.gapOpen = false; G.flags.parentsLoan = true; return "Родители помогли. Неловко, но выручили."; }}
+      ].filter(Boolean)});
+  }
+}
+
+// ---------- рынок ----------
+function marketDay() {
+  const D = DIFF[G.diff];
+  if (!G.regime && U() < D.crisis / (365 * 4.2)) {
+    G.regime = "crash"; G.regimeDays = 40 + Math.floor(U() * 30);
+    if (G.units > 0 || G.cunits > 0) pushEvent({t: "Обвал на бирже", x: "Рынок падает каждый день. Аналитики пишут, что дно ещё не пройдено. Твой портфель — " + money(G.stockVal()) + ".",
+      ch: [{l: "Держать и не паниковать", d: "Рынки обычно восстанавливаются", f: () => { G.flags.held = true; return "Ты остался в акциях."; }},
+        {l: "Продать всё", d: "Зафиксировать убыток, но спать спокойно", f: () => { G.cash += G.units * G.idx * 0.997; G.units = 0; G.flags.panicSold = true; return "Ты продал акции на падающем рынке."; }},
+        {l: "Докупить на все свободные", d: "Рискованно, но дёшево", f: () => { const v = Math.max(0, G.cash - 50000); G.units += v * 0.997 / G.idx; G.cash -= v; G.flags.boughtDip = true; return "Ты докупил акций на " + money(v) + "."; }}]});
+    else news("📉 На бирже обвал. Хорошо, что у тебя нет акций — или плохо?");
+  }
+  let mu = Math.log(1.053) / 365, sd = 0.17 / Math.sqrt(365);
+  if (G.regime === "crash") { mu = Math.log(0.68) / 55; if (--G.regimeDays <= 0) { G.regime = "recover"; G.regimeDays = 160; } }
+  else if (G.regime === "recover") { mu = Math.log(1.38) / 160; if (--G.regimeDays <= 0) G.regime = null; }
+  const r = RNG.normal(mu, sd), old = G.stockVal();
+  G.idx *= Math.exp(r); G.stats.earnedInvest += G.stockVal() - old;
+  const oc = G.cryptoVal(); G.cidx *= Math.exp(RNG.normal(0, 0.8 / Math.sqrt(365))); G.stats.earnedInvest += G.cryptoVal() - oc;
+  if (G.depBonusDays > 0 && G.depBonus === 0) G.depBonusDays = 0;
+}
+
+// ---------- бизнес ----------
+function ownerHands(b) {
+  if (!b.ownerWorks || G.sick > 0 || G.vacation > 0) return 0;
+  const n = G.biz.filter(x => x.ownerWorks).length;
+  const job = G.job ? (jobOf().part && isStudent() ? 0.6 : jobOf().part ? 0.7 : 0.35) : 1;
+  return (isStudent() ? 0.6 : 1) * job / n * (G.energy < 20 ? 0.6 : 1);
+}
+function openBiz(cfg) {
+  const T = BIZ[cfg.type], L = T.locs.find(l => l.id === cfg.loc);
+  const b = {id: "B" + (++G.bizSeq), type: cfg.type, name: cfg.name || T.t, loc: cfg.loc, age: 0, opened: G.day,
+    equip: {mode: cfg.equip, age: 0, leaseLeft: cfg.equip === "lease" ? 24 : 0, warranty: cfg.equip === "used" ? 0 : 365},
+    broken: 0, staff: cfg.staff, pay: "mkt", manager: false, ownerWorks: cfg.ownerWorks, marketing: cfg.marketing || 0,
+    up: {design: 0, menu: 0, loyal: 0, delivery: 0, crm: 0}, rep: 1, ramp: cfg.franchise ? 0.65 : 0.45, rampStart: cfg.franchise ? 0.65 : 0.45,
+    growK: 1, rentK: 1, franchise: !!cfg.franchise, partner: cfg.partner || null, hist: [], last: null,
+    mstat: {rev: 0, cost: 0, profit: 0, cust: 0, lost: 0}, fit: RNG.logn(-0.05, cfg.franchise ? 0.2 : 0.38), util: 0.6, recv: 0, inv: 0, autoBuy: true, evMult: 1, evDays: 0, pvzRate: 1};
+  G.biz.push(b); G.stats.bizOpened++;
+  logBig("Открыт бизнес", T.icon + " " + b.name + " — " + L.t + (b.franchise ? " (франшиза)" : "") + (b.partner ? ", партнёр: " + b.partner.name : ""));
+  news("🎉 Открыт бизнес: " + T.icon + " " + b.name + "!", "good");
+  return b;
+}
+function closeBiz(b, k) {
+  const T = BIZ[b.type];
+  const eq = b.equip.mode === "lease" ? 0 : T.equip[b.equip.mode] * Math.max(0.15, 1 - b.equip.age / 1825) * k;
+  G.cash += eq + b.inv * 0.7 + b.recv;
+  if (b.equip.mode === "lease" && b.equip.leaseLeft > 0) { const pen = T.equip.lease * b.equip.leaseLeft * 0.5; spend(pen); news("Досрочный выход из лизинга: " + money(pen) + ".", "bad"); }
+  G.biz = G.biz.filter(x => x !== b); G.stats.bizClosed++; G.flags.bizClosed = true;
+  logBig("Бизнес закрыт", b.name + ". Продано оборудование: " + money(eq));
+}
+function sellBiz(b, price) {
+  G.cash += price; G.biz = G.biz.filter(x => x !== b); G.flags.soldBiz = true;
+  logBig("Бизнес продан", b.name + " за " + money(price));
+}
+
+function bizDay(b, d) {
+  const T = BIZ[b.type], L = locOf(b), m = d.getMonth(), wd = d.getDay(), wk = wd === 0 || wd === 6, sk = G.skills;
+  b.age++; b.equip.age++;
+  if (b.age === 100) news(b.fit > 1.15 ? "📍 «" + b.name + "»: место оказалось удачным — гостей больше, чем ждали!" : b.fit < 0.85 ? "📍 «" + b.name + "»: место хуже, чем казалось. Подумай о рекламе или переезде." : "📍 «" + b.name + "»: поток вышел примерно как в прогнозе.", b.fit > 1.15 ? "good" : b.fit < 0.85 ? "bad" : "");
+  b.ramp = Math.min(1, b.ramp + (1 - b.rampStart) / T.rampDays);
+  if (L.grow) b.growK = Math.min(2.7, b.growK + 1.7 / 730);
+  if (b.evDays > 0 && --b.evDays === 0) b.evMult = 1;
+  // поломки
+  if (b.broken > 0) b.broken--;
+  else {
+    const p = (b.equip.mode === "used" ? 0.0035 * (1 + b.equip.age / 500) : 0.0007 * (1 + b.equip.age / 1500)) * (T.studio ? 0.5 : 1);
+    if (U() < p) breakdown(b);
+  }
+  // спрос
+  let seas = T.season[m];
+  if (L.seasonal) seas *= (m >= 4 && m <= 8) ? 1.9 : 0.3;
+  if (L.summer && (m === 6 || m === 7)) seas *= L.summer;
+  const wkK = wk ? (L.weekend || 1) : 1;
+  const mkt = 1 + (T.mktK || 1) * 0.22 * Math.log1p(b.marketing / 15000) * (0.6 + 0.08 * sk.mkt);
+  const loyal = 1 + 0.05 * b.up.loyal + (L.loyal ? (L.loyal - 1) * Math.min(1, b.age / 365) * 0.35 : 0);
+  const extra = (1 + 0.08 * b.up.delivery) * (b.franchise ? T.franchise.boost : 1) * b.evMult * (1 + 0.02 * sk.sales) * DIFF[G.diff].demand;
+  const hands = ownerHands(b) + (b.partner && b.partner.kind === "friend" ? 0.8 : 0);
+  let rev = 0, cust = 0, lost = 0, cogs = 0;
+  if (T.studio) {
+    const itS = Math.max(sk.it, b.partner && b.partner.it ? b.partner.it : 0);
+    const devs = b.staff + (itS >= 4 ? hands : 0) * (sk.it >= 4 || (b.partner && b.partner.it) ? 1 : 0);
+    rev = b.fit * devs * 7400 * (0.55 + 0.07 * itS) * b.util * seas * L.traffic * b.rep * (1 + 0.06 * b.up.design + 0.05 * b.up.menu) * b.ramp * b.evMult * (wk ? 0.15 : 1.35) * RNG.logn(0, 0.25);
+    if (b.broken > 0) rev *= 0.5;
+    cust = devs; b.recv += rev;
+  } else {
+    let demand = b.fit * T.base * L.traffic * (L.grow ? b.growK : 1) * seas * wkK * b.ramp * b.rep * mkt * loyal * extra * RNG.logn(0, 0.18);
+    let cap = (b.staff + hands) * T.perStaff * (1 + 0.05 * b.up.crm);
+    if (L.noStaff) cap = 1e9;
+    if (L.cap) cap = (hands > 0 || b.staff > 0) ? L.cap : 0;
+    if (b.broken > 0) cap *= T.online ? 0.6 : 0;
+    cust = Math.min(demand, cap); lost = Math.max(0, demand - cust);
+    const check = T.check * (1 + 0.08 * b.up.menu) * (T.pvz ? b.pvzRate : 1);
+    if (T.online) {
+      const unit = check * T.cogs, maxByInv = b.inv / unit;
+      if (cust > maxByInv) { lost += cust - maxByInv; cust = maxByInv; if (!b.flagStock) { b.flagStock = true; news("📦 " + b.name + ": закончился товар! Продажи стоят.", "bad"); } }
+      b.inv -= cust * unit;
+      if (b.autoBuy && b.inv < unit * demand * 10) {
+        const buy = Math.min(unit * Math.max(demand, 5) * 30, G.cash - 20000);
+        if (buy > unit * 5) { spend(buy); G.stats.earnedBiz -= buy; b.inv += buy; b.flagStock = false; }
+      }
+    } else cogs = cust * check * T.cogs * (1 - 0.015 * sk.fin);
+    rev = cust * check;
+  }
+  // расходы
+  const pay = PAY_LVL[b.pay];
+  let staffCost = T.staffPct ? rev * T.staffPct * pay.k : b.staff * T.staffPay * pay.k * (1 - 0.08 * b.up.crm) / 30.4;
+  if (T.studio) staffCost = b.staff * T.staffPay * pay.k * (1 - 0.08 * b.up.crm) / 30.4;
+  const fixed = (L.rent * b.rentK + T.util + b.marketing + (b.manager ? (T.mgr || MANAGER_PAY) : 0) +
+    (b.equip.mode === "lease" && b.equip.leaseLeft > 0 ? T.equip.lease : 0)) / 30.4;
+  const fees = (L.revPct || 0) * rev + (T.fee || 0) * rev + (L.perOrder || 0) * cust + (b.franchise ? T.franchise.royalty * rev : 0);
+  const tax = 0.06 * rev;
+  const theft = (!b.manager && hands < 0.3 && !T.online && !T.studio ? rev * 0.025 * (1 - 0.3 * b.up.crm) * (b.pay === "low" ? 2 : 1) : 0);
+  const unitCogsOnline = T.online ? cust * T.check * (1 + 0.08 * b.up.menu) * T.cogs : 0;
+  const cost = cogs + staffCost + fixed + fees + tax + theft;
+  const profit = rev - cost - unitCogsOnline;
+  // деньги
+  let inflow = rev;
+  if (T.studio) { inflow = b.recv / 30; b.recv -= inflow; }
+  G.cash += inflow - cost; G.month.inc += inflow; G.month.exp += cost; G.stats.earnedBiz += inflow - cost;
+  b.mstat.rev += rev; b.mstat.cost += cost + unitCogsOnline; b.mstat.profit += profit; b.mstat.cust += cust; b.mstat.lost += lost;
+  // репутация
+  const over = (cust + lost) > 0 ? lost / (cust + lost) : 0;
+  const target = 1 + pay.rep + (b.equip.mode === "used" ? -0.04 : 0.04) + 0.07 * b.up.design + (b.manager ? 0.05 : 0) + 0.015 * sk.sales -
+    (T.online ? 0.2 * over : 0.45 * over) - (b.broken > 0 ? 0.25 : 0) + (hands > 0.5 ? 0.04 : 0);
+  b.rep += (clamp(target, 0.55, 1.6) - b.rep) * 0.006;
+  // текучка
+  if (b.staff > 0 && !T.studio && U() < 0.0012 * pay.quit * b.staff) {
+    b.staff--; news("🚪 " + b.name + ": сотрудник уволился" + (b.pay === "low" ? " — нашёл зарплату выше" : "") + ". Сотрудников: " + b.staff + ".", "bad");
+  }
+  if (T.studio && b.staff > 0 && U() < 0.0008 * pay.quit * b.staff) { b.staff--; news("🚪 " + b.name + ": разработчик ушёл к конкурентам.", "bad"); }
+}
+function breakdown(b) {
+  const T = BIZ[b.type], E = T.equip;
+  const warranty = b.equip.mode !== "used" && b.equip.age < b.equip.warranty || b.equip.mode === "lease";
+  const base = E.new * (b.equip.mode === "used" ? 0.12 : 0.07);
+  if (warranty) { b.broken = 3; news("🔧 " + b.name + ": поломка, но ремонт по " + (b.equip.mode === "lease" ? "лизингу" : "гарантии") + " — бесплатно. Простой 3 дня.", "bad"); return; }
+  b.broken = 99;
+  pushEvent({t: T.icon + " " + b.name + ": сломалось оборудование", x: E.t + " вышло из строя. Пока не починишь — " + (T.online ? "продажи упали" : "бизнес стоит") + ".",
+    ch: [{l: "Срочный ремонт", d: "2 дня, " + money(base * 1.5), f: () => { spend(base * 1.5); b.broken = 2; return "Мастер приехал ночью. Простой — 2 дня."; }},
+      {l: "Обычный ремонт", d: "8 дней, " + money(base), f: () => { spend(base); b.broken = 8; return "Ремонт займёт неделю с лишним."; }},
+      {l: "Купить новое", d: money(E.new) + ", гарантия год", f: () => { spend(E.new); b.equip = {mode: "new", age: 0, leaseLeft: 0, warranty: 365}; b.broken = 3; return "Новое оборудование установят за 3 дня."; }},
+      {l: "Взять новое в лизинг", d: money(E.lease) + " в месяц, 24 мес.", f: () => { b.equip = {mode: "lease", age: 0, leaseLeft: 24, warranty: 9999}; b.broken = 4; return "Лизинговая компания привезёт новое через 4 дня."; }}]});
+}
+
+// ---------- цели и достижения ----------
+function checkQuests() {
+  for (const q of QUESTS) if (!G.quests.includes(q.id) && q.ok(G)) {
+    G.quests.push(q.id); G.xp += q.xp; G.mood = clamp(G.mood + 5, 0, 100);
+    news("🏆 Цель выполнена: " + q.t + " (+" + q.xp + " XP)", "gold"); logBig("Цель выполнена", q.t);
+  }
+}
+function titleOf(nw) { let t = TITLES[0][1]; for (const [v, n] of TITLES) if (nw >= v) t = n; return t; }
+
+// ---------- очередь событий ----------
+function pushEvent(ev) { G.queue = G.queue || []; G.queue.push(ev); if (G.speed) G.resume = G.speed; G.speed = 0; }
+// ===================== СОБЫТИЯ =====================
+const pickBiz = f => { const a = G.biz.filter(f || (() => true)); return a.length ? a[Math.floor(U() * a.length)] : null; };
+function bizNeeds(f) { return () => G.biz.some(f || (() => true)); }
+
+const DECISIONS = [
+  {id: "startup", w: 2, once: true, c: () => G.cash > 350000 && ageOf(G.day) >= 20, m: () => ({t: "Друг зовёт в стартап", x: "Друг делает приложение для доставки фермерских продуктов и просит вложить 300 тыс. ₽ за 3%. Узнаешь итог через год–два.",
+    ch: [{l: "Вложить 300 тыс. ₽", d: "Высокий риск", f: () => { spend(300000); G.bets = G.bets || []; G.bets.push({day: G.day + 400 + Math.floor(U() * 300), amt: 300000, k: "startup"}); return "Ты стал бизнес-ангелом."; }},
+      {l: "Отказаться", f: () => "Ты вежливо отказался."}]})},
+  {id: "pyramid", w: 2, once: true, c: () => G.cash > 150000, m: () => ({t: "«30% в месяц, гарантия!»", x: "Блогер с часами за миллион зовёт в «крипто-фонд». Знакомые уже получили первые выплаты.",
+    ch: [{l: "Вложить 200 тыс. ₽", f: () => { spend(200000); G.bets = G.bets || []; G.bets.push({day: G.day + 30, amt: 200000, k: "pyr1"}); return "Деньги ушли в «фонд»."; }},
+      {l: "Пройти мимо", d: "Таких доходов не бывает", f: () => { G.flags.noScam = true; return "Ты не поверил — и правильно."; }}]})},
+  {id: "hh", w: 3, c: () => G.job && !jobOf().part && Object.values(G.skills).some(v => v >= 6), m: () => ({t: "Звонит хедхантер", x: "Конкурент предлагает ту же должность с зарплатой на 25% выше. Придётся привыкать к новой команде.",
+    ch: [{l: "Перейти", d: "+25% к окладу, энергия −10", f: () => { G.job.k = (G.job.k || 1) * 1.25; G.energy -= 10; return "Новая работа, новый оклад."; }},
+      {l: "Остаться", d: "Лояльность ценят", f: () => { G.job.months += 2; return "Ты остался — начальство это запомнило."; }}]})},
+  {id: "wedding", cd: 400, w: 2, c: () => G.cash > 200000, m: () => ({t: "Путешествие с друзьями", x: "Друзья зовут на две недели в горы. Поездка обойдётся в 150 тыс. ₽.",
+    ch: [{l: "Поехать", d: "Энергия и настроение до максимума", f: () => { spend(150000, "spentLife"); G.vacation = 14; G.mood = clamp(G.mood + 15, 0, 100); return "Две недели без забот!"; }},
+      {l: "Остаться работать", d: "Настроение −8", f: () => { G.mood -= 8; return "Ты остался. Друзья прислали фото."; }}]})},
+  {id: "sidegig", cd: 120, w: 3, c: () => true, m: () => ({t: "Подработка на выходные", x: "Знакомому срочно нужен помощник на ярмарку. Заплатит 35 тыс. ₽ за два выходных.",
+    ch: [{l: "Согласиться", d: "+35 тыс. ₽, энергия −15, продажи +0,3", f: () => { earn(35000, "earnedJob"); G.energy -= 15; G.skills.sales = Math.min(10, G.skills.sales + 0.3); return "Заработал и научился торговаться."; }},
+      {l: "Отдохнуть", d: "Энергия +10", f: () => { G.energy += 10; return "Выходные — для отдыха."; }}]})},
+  {id: "mentor", w: 2, once: true, c: () => ageOf(G.day) >= 20, m: () => ({t: "Встреча с ментором", x: "На конференции ты познакомился с предпринимателем, у которого сеть из 40 точек. Он готов раз в месяц разбирать твои решения.",
+    ch: [{l: "Учиться у него", d: "+1 к управлению и финансам", f: () => { G.skills.mgmt = Math.min(10, G.skills.mgmt + 1); G.skills.fin = Math.min(10, G.skills.fin + 1); G.flags.mentor = true; return "Ментор открыл тебе глаза на многое."; }}]})},
+  {id: "card", w: 2, once: true, c: () => G.rating >= 520, m: () => ({t: "Банк предлагает кредитную карту", x: "Лимит 150 тыс. ₽, «100 дней без процентов». Потом — 28% годовых.",
+    ch: [{l: "Оформить и потратить", d: "+150 тыс. ₽ сейчас, долг под 28%", f: () => { takeLoan("people", 150000, 18, 0.28); G.mood += 6; return "Ты купил новый ноутбук и одежду. Платить — 18 месяцев."; }},
+      {l: "Отказаться", f: () => "Ты отказался от лёгких денег."}]})},
+  {id: "lend", cd: 500, w: 2, c: () => G.cash > 120000, m: () => ({t: "Друг просит в долг", x: "Старый друг просит 70 тыс. ₽ «до зарплаты, максимум на три месяца».",
+    ch: [{l: "Дать", f: () => { spend(70000); G.bets = G.bets || []; G.bets.push({day: G.day + 90, amt: 70000, k: "lend"}); return "Ты дал денег."; }},
+      {l: "Отказать", d: "Настроение −3", f: () => { G.mood -= 3; return "Друг немного обиделся."; }}]})},
+  {id: "discount", cd: 300, w: 2, c: () => !G.course, m: () => {
+    const opts = COURSES.filter(c => !G.coursesDone.includes(c.id) && meetsReq(c.req));
+    const c = opts[Math.floor(U() * opts.length)] || COURSES[0];
+    return {t: "Курс со скидкой 50%", x: "«" + c.t + "» сегодня стоит " + money(c.cost / 2) + " вместо " + money(c.cost) + ".",
+      ch: [{l: "Купить", f: () => { spend(c.cost / 2); G.course = {id: c.id, end: G.day + c.days}; return "Ты начал курс «" + c.t + "»."; }},
+        {l: "Не сейчас", f: () => "Скидка сгорела."}]};
+  }},
+  // ---- бизнес ----
+  {id: "rival", w: 4, c: bizNeeds(b => !BIZ[b.type].studio), m: () => { const b = pickBiz(x => !BIZ[x.type].studio); return {t: "Рядом открылся конкурент", x: b.name + ": в соседнем доме открылся сетевой конкурент с большим рекламным бюджетом.",
+    ch: [{l: "Снизить цены", d: "Поток почти сохранится, маржа меньше", f: () => { b.evMult = 0.92; b.evDays = 150; return "Цены снижены, клиенты остались."; }},
+      {l: "Рекламная кампания за 150 тыс. ₽", d: "Шанс отбиться зависит от маркетинга", f: () => { spend(150000); const ok = U() < 0.4 + 0.06 * G.skills.mkt; b.evMult = ok ? 1.05 : 0.85; b.evDays = 150; return ok ? "Кампания сработала, поток даже вырос." : "Реклама не помогла, часть клиентов ушла."; }},
+      {l: "Ничего не делать", f: () => { b.evMult = 0.78; b.evDays = 180; return "Часть клиентов ушла к конкуренту."; }}]};
+  }},
+  {id: "rent", w: 3, c: bizNeeds(b => locOf(b).rent > 0 && b.age > 300), m: () => { const b = pickBiz(x => locOf(x).rent > 0 && x.age > 300); const L = locOf(b); return {t: "Арендодатель поднимает аренду", x: b.name + ": собственник хочет +20% к аренде (" + money(L.rent * b.rentK * 1.2) + " в месяц).",
+    ch: [{l: "Согласиться", f: () => { b.rentK *= 1.2; return "Аренда выросла."; }},
+      {l: "Торговаться", d: "Шанс зависит от навыка продаж", f: () => { const ok = U() < 0.35 + 0.06 * G.skills.sales; b.rentK *= ok ? 1.06 : 1.25; return ok ? "Договорились на +6%." : "Собственник обиделся: +25%."; }},
+      {l: "Переехать в дешёвое место", d: "200 тыс. ₽ на переезд, часть клиентов потеряется", f: () => { const cheap = BIZ[b.type].locs.slice().sort((a, c) => a.rent - c.rent)[0]; spend(200000); b.loc = cheap.id; b.rentK = 1; b.ramp = Math.min(b.ramp, 0.7); b.rampStart = 0.7; return "Переехали: " + cheap.t + "."; }}]};
+  }},
+  {id: "theft", w: 3, c: bizNeeds(b => !b.manager && b.staff > 0 && !BIZ[b.type].studio), m: () => { const b = pickBiz(x => !x.manager && x.staff > 0 && !BIZ[x.type].studio); return {t: "Сотрудник ворует", x: b.name + ": по камерам видно, что кассир проводит не все чеки.",
+    ch: [{l: "Уволить", d: "Минус сотрудник, плюс порядок", f: () => { b.staff--; b.rep += 0.02; return "Сотрудник уволен."; }},
+      {l: "Поставить систему учёта", d: "Улучшение «касса и учёт» за " + money(UP_COST.crm[Math.min(2, b.up.crm)]), f: () => { if (b.up.crm < 3) { spend(UP_COST.crm[b.up.crm]); b.up.crm++; } return "Теперь всё под контролем."; }},
+      {l: "Закрыть глаза", f: () => { b.rep -= 0.06; return "Воровство продолжается, сервис падает."; }}]};
+  }},
+  {id: "raise", w: 3, c: bizNeeds(b => b.staff > 0 && b.pay !== "high"), m: () => { const b = pickBiz(x => x.staff > 0 && x.pay !== "high"); return {t: "Лучший сотрудник просит прибавку", x: b.name + ": на нём держатся постоянные клиенты. Просит +25%, иначе уйдёт к конкурентам.",
+    ch: [{l: "Поднять зарплату всем до «выше рынка»", f: () => { b.pay = "high"; return "Команда довольна."; }},
+      {l: "Отказать", f: () => { b.staff--; b.rep -= 0.05; return "Он ушёл и увёл часть клиентов."; }}]};
+  }},
+  {id: "buyout", w: 2, c: bizNeeds(b => b.age > 365 && G.bizValue(b) > 500000), m: () => { const b = pickBiz(x => x.age > 365 && G.bizValue(x) > 500000); const p = G.bizValue(b) * (0.9 + U() * 0.6); return {t: "Хотят купить твой бизнес", x: "Инвестор предлагает за «" + b.name + "» " + money(p) + ". Это примерно " + (p / Math.max(1, b.hist.slice(-6).reduce((a, x) => a + x, 0) / 6)).toFixed(0) + " месячных прибылей.",
+    ch: [{l: "Продать", f: () => { sellBiz(b, p); return "Сделка закрыта: +" + money(p) + "."; }},
+      {l: "Оставить себе", f: () => "Ты решил растить бизнес дальше."}]};
+  }},
+  {id: "franchise", w: 2, once: true, c: bizNeeds(b => b.age > 540 && b.rep > 1.1 && (b.hist.at(-1) || 0) > 150000 && BIZ[b.type].franchise), m: () => { const b = pickBiz(x => x.age > 540 && x.rep > 1.1 && (x.hist.at(-1) || 0) > 150000 && BIZ[x.type].franchise); return {t: "Сделать свою франшизу?", x: "Предприниматели из других городов хотят открыть «" + b.name + "» у себя. Упаковка франшизы стоит 600 тыс. ₽, дальше каждый партнёр платит тебе роялти.",
+    ch: [{l: "Упаковать франшизу", d: "−600 тыс. ₽, потом роялти каждый месяц", f: () => { spend(600000); b.frOut = 1; G.flags.franchisor = true; logBig("Своя франшиза", b.name); return "Первый франчайзи уже подписал договор!"; }},
+      {l: "Не распыляться", f: () => "Ты сосредоточился на своих точках."}]};
+  }},
+  {id: "expand", w: 2, c: bizNeeds(b => b.age > 200 && b.last && b.last.lost > b.last.cust * 0.15 && !BIZ[b.type].studio), m: () => { const b = pickBiz(x => x.age > 200 && x.last && x.last.lost > x.last.cust * 0.15 && !BIZ[x.type].studio); return {t: "Соседнее помещение освободилось", x: b.name + ": ты теряешь клиентов из-за очередей. Можно расшириться за 500 тыс. ₽ — аренда вырастет на 30%.",
+    ch: [{l: "Расшириться", f: () => { spend(500000); b.rentK *= 1.3; b.staff++; b.up.menu = Math.min(3, b.up.menu + 1); return "Места стало больше, нанят ещё один сотрудник."; }},
+      {l: "Оставить как есть", f: () => "Очереди остались."}]};
+  }},
+  {id: "partnerOut", w: 2, c: bizNeeds(b => b.partner && b.age > 300), m: () => { const b = pickBiz(x => x.partner && x.age > 300); const P = b.partner, price = G.bizValue(b) * P.share * 1.1 + 50000; return {t: P.kind === "friend" ? "Соучредитель хочет уйти" : "Инвестор хочет выйти", x: P.name + " хочет выйти из «" + b.name + "» и просит " + money(price) + " за свою долю " + Math.round(P.share * 100) + "%.",
+    ch: [{l: "Выкупить долю", d: "Вся прибыль станет твоей", f: () => { spend(price); b.partner = null; return "Теперь бизнес полностью твой."; }},
+      {l: "Пусть продаёт кому хочет", d: P.kind === "friend" ? "Ты теряешь его руки и опыт" : "Новый совладелец", f: () => { b.partner = {kind: "investor", share: P.share, name: "Новый совладелец"}; b.rep -= 0.03; return "Долю купил незнакомый инвестор."; }}]};
+  }},
+  {id: "nopay", w: 3, c: bizNeeds(b => BIZ[b.type].studio && b.recv > 200000), m: () => { const b = pickBiz(x => BIZ[x.type].studio && x.recv > 200000); const v = b.recv * 0.4; return {t: "Клиент не платит", x: b.name + ": крупный клиент задерживает оплату " + money(v) + " и перестал отвечать.",
+    ch: [{l: "Подать в суд", d: "50 тыс. ₽ юристу, шанс вернуть 65%", f: () => { spend(50000); b.recv -= v; G.bets = G.bets || []; if (U() < 0.65) G.bets.push({day: G.day + 90, amt: v, k: "court"}); else G.bets.push({day: G.day + 90, amt: 0, k: "court"}); return "Иск подан, решение — через три месяца."; }},
+      {l: "Списать долг", f: () => { b.recv -= v; return "Деньги потеряны. Теперь — только предоплата."; }}]};
+  }},
+  {id: "bigclient", w: 3, c: bizNeeds(b => BIZ[b.type].studio), m: () => { const b = pickBiz(x => BIZ[x.type].studio); return {t: "Крупный заказ от банка", x: b.name + ": банк зовёт сделать приложение. Заказ большой, но придётся нанять ещё двух разработчиков.",
+    ch: [{l: "Взять заказ", d: "+2 разработчика, загрузка на максимум", f: () => { b.staff += 2; b.util = 1; b.evMult = 1.3; b.evDays = 180; return "Команда выросла, работы — на полгода."; }},
+      {l: "Отказаться", f: () => "Ты остался в своём темпе."}]};
+  }},
+  {id: "manager", w: 2, c: bizNeeds(b => !b.manager), m: () => { const b = pickBiz(x => !x.manager); return {t: "Опытный управляющий ищет работу", x: "Бывший директор сетевой кофейни готов управлять «" + b.name + "» за " + money(BIZ[b.type].mgr || MANAGER_PAY) + " в месяц. Ты освободишь время и силы.",
+    ch: [{l: "Нанять", f: () => { b.manager = true; b.rep += 0.04; return "Управляющий взял дела на себя."; }},
+      {l: "Справлюсь сам", f: () => "Ты остался у руля."}]};
+  }}
+];
+
+const NEWS = [
+  {id: "n0", cd: 90, w: 3, c: bizNeeds(b => !BIZ[b.type].studio && !BIZ[b.type].online), f: () => { const b = pickBiz(x => !BIZ[x.type].studio && !BIZ[x.type].online); b.evMult = 1.35; b.evDays = 45; return ["⭐ Блогер снял обзор на «" + b.name + "» — поток вырос!", "good"]; }},
+  {id: "n1", cd: 150, w: 2, c: bizNeeds(b => !BIZ[b.type].online && !BIZ[b.type].studio), f: () => { const b = pickBiz(x => !BIZ[x.type].online && !BIZ[x.type].studio); const ok = U() < 0.45 + 0.08 * (b.equip.mode !== "used") + 0.08 * b.up.crm + 0.04 * G.skills.mgmt + (b.manager ? 0.15 : 0); if (ok) return ["✅ " + b.name + ": проверка СЭС прошла без замечаний.", "good"]; const fine = 30000 + U() * 90000; spend(fine); return ["🧾 " + b.name + ": СЭС выписала штраф " + money(fine) + ".", "bad"]; }},
+  {id: "n2", cd: 240, w: 2, c: bizNeeds(), f: () => { const b = pickBiz(); const fine = U() < 0.3 + 0.06 * G.skills.fin ? 0 : (40000 + U() * 120000) * (1 - 0.06 * G.skills.fin); if (!fine) return ["✅ Налоговая проверила «" + b.name + "» — всё чисто.", "good"]; spend(fine); return ["🧾 Налоговая нашла ошибки в «" + b.name + "»: штраф " + money(fine) + ". Финансовый навык помог бы.", "bad"]; }},
+  {id: "n3", cd: 150, w: 2, c: bizNeeds(b => !BIZ[b.type].online && !BIZ[b.type].studio), f: () => { const b = pickBiz(x => !BIZ[x.type].online && !BIZ[x.type].studio); b.evMult = 0.6; b.evDays = 50; return ["🚧 Возле «" + b.name + "» перекрыли улицу на ремонт. Поток упал.", "bad"]; }},
+  {id: "n4", cd: 365, w: 2, c: bizNeeds(b => b.loc === "mall"), f: () => { const b = pickBiz(x => x.loc === "mall"); b.evMult = 0.25; b.evDays = 40; return ["🏚 ТЦ, где стоит «" + b.name + "», закрыли на проверку пожарной безопасности.", "bad"]; }},
+  {id: "n5", cd: 150, w: 2, c: bizNeeds(b => b.type === "pvz"), f: () => { const b = pickBiz(x => x.type === "pvz"); if (U() < 0.5) { b.pvzRate = Math.max(0.7, b.pvzRate * 0.9); return ["📮 Маркетплейс снизил ставку за посылку на 12%. Маржа ПВЗ стала ещё тоньше.", "bad"]; } const f = 20000 + U() * 40000; spend(f); return ["📮 Маркетплейс оштрафовал твой ПВЗ на " + money(f) + " за подменённый товар.", "bad"]; }},
+  {id: "n6", cd: 120, w: 2, c: bizNeeds(b => b.type === "shop"), f: () => { const b = pickBiz(x => x.type === "shop"); if (U() < 0.5) { b.evMult = 1.5; b.evDays = 30; return ["📦 Твой товар попал в подборку маркетплейса — продажи взлетели!", "good"]; } b.evMult = 0.8; b.evDays = 60; return ["📦 Маркетплейс поменял алгоритм — показы упали.", "bad"]; }},
+  {id: "n7", cd: 60, w: 2, c: bizNeeds(b => b.type === "carwash"), f: () => { const b = pickBiz(x => x.type === "carwash"); b.evMult = 1.6; b.evDays = 12; return ["❄️ Снегопад и реагенты — на мойке очередь!", "good"]; }},
+  {id: "n8", cd: 120, w: 2, c: bizNeeds(b => b.type === "coffee"), f: () => { const b = pickBiz(x => x.type === "coffee"); b.evMult = 0.8; b.evDays = 20; return ["🌡 Аномальная жара: горячий кофе никто не хочет.", "bad"]; }},
+  {id: "n9", cd: 365, w: 2, c: () => true, f: () => { G.depBonus = 0.04; G.depBonusDays = 180; return ["🏦 ЦБ поднял ставку: вклады на полгода приносят на 4% больше.", ""]; }},
+  {id: "n10", cd: 120, w: 1, c: () => G.cunits > 0, f: () => { if (U() < 0.5) { G.cidx *= 1.8; return ["🚀 Криптовалюта выросла на 80% за неделю!", "good"]; } G.cidx *= 0.4; return ["💥 Криптовалюта рухнула на 60%.", "bad"]; }},
+  {id: "n11", cd: 600, w: 2, c: () => true, f: () => { const c = 60000 + U() * 80000; spend(c, "spentLife"); return ["💧 Затопил соседей снизу. Ремонт за твой счёт: " + money(c) + ".", "bad"]; }},
+  {id: "n12", cd: 300, w: 1, c: () => true, f: () => { G.sick = Math.max(G.sick, 7); spend(25000, "spentLife"); return ["🤒 Заболел гриппом: неделя на больничном и 25 тыс. ₽ на лекарства.", "bad"]; }},
+  {id: "n13", cd: 99999, w: 1, c: () => !G.flags.inherit, f: () => { G.flags.inherit = true; earn(250000); return ["🎁 Бабушка подарила 250 тыс. ₽: «На твоё дело».", "good"]; }},
+  {id: "n14", cd: 200, w: 2, c: () => G.flats.length > 0, f: () => { const f = G.flats[Math.floor(U() * G.flats.length)]; if (U() < 0.5) { f.vacant = 2; return ["🏠 Арендаторы съехали — квартира пустует пару месяцев.", "bad"]; } const c = 50000 + U() * 100000; spend(c); return ["🏠 В сданной квартире сломался бойлер: " + money(c) + ".", "bad"]; }}
+];
+
+function rollEvents() {
+  if (!G) return;
+  // отложенные ставки
+  if (G.bets && G.bets.length) G.bets = G.bets.filter(b => {
+    if (G.day < b.day) return true;
+    if (b.k === "startup") { const u = U(), k = u < 0.12 ? 8 : u < 0.35 ? 1.5 : 0; earn(b.amt * k, "earnedInvest"); if (k === 8) G.flags.angel = true;
+      news(k === 8 ? "🚀 Стартап друга купила большая компания! Твоя доля: " + money(b.amt * k) + "." : k ? "Стартап друга выжил — ты вернул деньги с прибылью." : "Стартап друга закрылся. Вложения сгорели.", k ? "good" : "bad"); }
+    if (b.k === "pyr1") { earn(20000); news("💰 «Фонд» выплатил 20 тыс. ₽ дохода. Может, это и правда работает?", "good"); G.bets.push({day: G.day + 25, amt: b.amt, k: "pyr2"}); }
+    if (b.k === "pyr2") { G.flags.scammed = true; news("🪤 «Крипто-фонд» исчез вместе с деньгами. Это была пирамида.", "bad"); logBig("Пирамида", "Потеряно " + money(b.amt)); }
+    if (b.k === "lend") { if (U() < 0.6) { earn(b.amt); news("🤝 Друг вернул долг.", "good"); } else news("🤷 Друг так и не вернул 70 тыс. ₽.", "bad"); }
+    if (b.k === "court") news(b.amt ? "⚖️ Суд выигран: клиент заплатил " + money(b.amt) + "." : "⚖️ Суд проигран, деньги не вернуть.", b.amt ? "good" : "bad"), b.amt && earn(b.amt);
+    return false;
+  });
+  // роялти франшизы
+  for (const b of G.biz) if (b.frOut) {
+    earn(70000 * b.frOut / 30.4, "earnedBiz");
+    if (U() < 1 / 150 && b.frOut < 25) { b.frOut++; if (b.frOut % 3 === 0) news("🌍 Открыт уже " + b.frOut + "-й франчайзи «" + b.name + "».", "good"); }
+  }
+  if (G.queue && G.queue.length) return;
+  if (U() < 1 / 42) {
+    G.cd = G.cd || {};
+    const el = DECISIONS.filter(e => (G.cd[e.id] || 0) <= G.day && e.c() && !(e.once && (G.flags["ev_" + e.id])));
+    let tot = el.reduce((a, e) => a + e.w, 0), r = U() * tot;
+    for (const e of el) { r -= e.w; if (r <= 0) { G.flags["ev_" + e.id] = true; G.cd[e.id] = G.day + (e.cd || 150); pushEvent(e.m()); break; } }
+  } else if (U() < 1 / 30) {
+    G.cd = G.cd || {};
+    const el = NEWS.filter(e => (G.cd[e.id] || 0) <= G.day && e.c());
+    let tot = el.reduce((a, e) => a + e.w, 0), r = U() * tot;
+    for (const e of el) { r -= e.w; if (r <= 0) { G.cd[e.id] = G.day + e.cd; const [t, tone] = e.f(); news(t, tone); break; } }
+  }
+}
+// ===================== ИНТЕРФЕЙС =====================
+let TAB = "home", diffSel = "real", eduSel = "uni_it", bench = null, lastRender = 0, W = null, loop = null, acc = 0, modalKind = null;
+const TABS = [["home", "🏛 Обзор"], ["work", "💼 Работа"], ["biz", "🏪 Бизнес"], ["bank", "🏦 Банк"], ["inv", "📈 Инвестиции"], ["learn", "🎓 Учёба"], ["life", "🏡 Жизнь"], ["goals", "🏆 Цели"], ["log", "📜 Журнал"]];
+const SPEEDS = [0, 1, 5, 20];
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
+const pct = x => Math.round(x * 100) + "%";
+const fmt1 = x => x.toLocaleString("ru-RU", {maximumFractionDigits: 1});
+const stars = r => { const n = clamp(Math.round((r - 0.55) / 1.05 * 5), 0, 5); return "★".repeat(n) + "☆".repeat(5 - n); };
+
+// ---------- сохранение ----------
+function saveGame() { try { localStorage.setItem("empire30_save", JSON.stringify(G, (k, v) => k === "queue" ? undefined : v)); } catch (e) {} }
+function loadGame() { try { const s = localStorage.getItem("empire30_save"); if (!s) return false; G = attach(JSON.parse(s)); G.queue = []; G.speed = 0; return true; } catch (e) { return false; } }
+function hasSave() { try { const s = localStorage.getItem("empire30_save"); return !!s && !JSON.parse(s).done; } catch (e) { return false; } }
+
+// ---------- старт ----------
+function renderStart() {
+  $("diffs").innerHTML = Object.entries(DIFF).map(([k, d]) => "<button class='chip" + (k === diffSel ? " on" : "") + "' data-a='diff' data-v='" + k + "'><b>" + d.t + "</b><small>" +
+    ({easy: "спрос выше, кризисов меньше", real: "как в жизни: половина бизнесов не доживает до 3 лет", hard: "жёсткий рынок и частые кризисы"})[k] + "</small></button>").join("");
+  $("edus").innerHTML = Object.entries(EDU).map(([k, e]) => "<button class='chip" + (k === eduSel ? " on" : "") + "' data-a='edu' data-v='" + k + "'><b>" + e.t + "</b><small>" + e.d + "</small></button>").join("");
+  $("contBtn").classList.toggle("hidden", !hasSave());
+}
+function computeBench() {
+  setTimeout(() => {
+    const s3 = {easy: 70, real: 50, hard: 35}[G.diff];
+    bench = runAll(Object.assign({}, COUNTRIES.ru, {start: 150000, s3, save: 0.5, stock: 0.6, side: 12}), 2000, 777);
+    if (TAB === "home") render(true);
+  }, 50);
+}
+function showApp() {
+  $("start").classList.add("hidden"); $("final").classList.add("hidden"); $("app").classList.remove("hidden");
+  renderTabs(); renderHdr(); render(true); startLoop(); window.scrollTo(0, 0);
+  requestAnimationFrame(() => document.documentElement.style.setProperty("--hh", $("hdr").offsetHeight + "px"));
+}
+
+// ---------- цикл времени ----------
+function startLoop() {
+  if (loop) return;
+  let last = performance.now();
+  loop = setInterval(() => {
+    const now = performance.now(), dt = Math.min(0.25, (now - last) / 1000); last = now;
+    if (!G || $("app").classList.contains("hidden")) return;
+    if (G.done) { finish(); return; }
+    if (G.queue && G.queue.length) { if (modalKind !== "event") showQueue(); return; }
+    const sp = SPEEDS[G.speed] || 0;
+    if (!sp || modalKind) return;
+    acc += dt * sp; let n = 0;
+    while (acc >= 1 && n < 40) { acc -= 1; tick(); n++; if ((G.queue && G.queue.length) || G.done) { acc = 0; break; } }
+    if (n) { renderHdr(); if (now - lastRender > (sp >= 20 ? 450 : 220)) { render(); lastRender = now; } }
+  }, 50);
+}
+function skipDays(n) {
+  for (let i = 0; i < n; i++) { tick(); if ((G.queue && G.queue.length) || G.done) break; }
+  renderHdr(); render(true);
+  if (G.done) finish(); else if (G.queue && G.queue.length) showQueue();
+}
+
+// ---------- шапка и вкладки ----------
+function renderHdr() {
+  const d = dateOf(G.day), nw = G.netWorth();
+  $("hDate").innerHTML = DOW[d.getDay()] + ", <b>" + d.getDate() + " " + MONTHS_G[d.getMonth()] + " " + d.getFullYear() + "</b> · тебе " + ageOf(G.day) + " · день " + (G.day + 1) + " из " + TOTAL_DAYS;
+  $("hCap").innerHTML = money(nw) + "<small>" + titleOf(nw) + "</small>";
+  const sp = ["⏸", "▶", "▶▶", "▶▶▶"];
+  $("hSpeed").innerHTML = sp.map((s, i) => "<button class='" + (G.speed === i ? "on" : "") + "' data-a='speed' data-v='" + i + "' title='" + ["Пауза", "1 день в секунду", "5 дней в секунду", "20 дней в секунду"][i] + "'>" + s + "</button>").join("") +
+    "<button class='sk' data-a='skip' data-v='1'>+1д</button><button class='sk' data-a='skip' data-v='7'>+7д</button><button class='sk' data-a='skip' data-v='30'>+мес</button>";
+  const eCol = G.energy > 55 ? "#7DC596" : G.energy > 25 ? "#E2C68A" : "#E07A85";
+  $("hMeters").innerHTML = "<span class='meter'>⚡<i><b style='width:" + G.energy + "%;background:" + eCol + "'></b></i>" + Math.round(G.energy) + "</span>" +
+    "<span class='meter'>🙂<i><b style='width:" + G.mood + "%;background:#9DB8E0'></b></i>" + Math.round(G.mood) + "</span>" +
+    "<span>💳 <b style='color:#F4EFE3'>" + money(G.cash) + "</b></span>" + (G.debt() > 1 ? "<span>Долг: <b style='color:#F0A5AE'>" + money(G.debt()) + "</b></span>" : "") +
+    (G.sick > 0 ? "<span class='pulse' style='color:#F0A5AE'>🤒 больничный " + G.sick + " дн.</span>" : "") + (G.vacation > 0 ? "<span style='color:#9FD6B2'>🏖 отпуск " + G.vacation + " дн.</span>" : "");
+  fixHh();
+}
+function fixHh() { const h = $("hdr").offsetHeight; if (h && h !== window._hh) { window._hh = h; document.documentElement.style.setProperty("--hh", h + "px"); } }
+function renderTabs() {
+  $("tabs").innerHTML = TABS.map(([k, t]) => "<button class='tab" + (TAB === k ? " on" : "") + "' data-a='tab' data-v='" + k + "'>" + t +
+    (k === "biz" && G.biz.some(b => b.broken > 0 || (BIZ[b.type].online && b.flagStock) || (b.staff === 0 && !b.ownerWorks && !locOf(b).noStaff && !BIZ[b.type].studio)) ? "<span class='dot'></span>" : "") + "</button>").join("");
+}
+function render(force) {
+  if (!G) return;
+  const ae = document.activeElement;
+  if (!force && ae && ae.tagName === "INPUT" && $("view").contains(ae)) return;
+  renderTabs();
+  const y = window.scrollY;
+  $("view").innerHTML = ({home, work, biz, bank, inv, learn, life, goals, logv})[TAB === "log" ? "logv" : TAB]();
+  if (!force) window.scrollTo(0, y);
+  if (TAB === "home") drawChart($("chart"));
+}
+
+// ---------- ОБЗОР ----------
+function home() {
+  const nw = G.netWorth(), t = titleOf(nw), ni = TITLES.findIndex(x => x[0] > nw), next = ni >= 0 ? TITLES[ni] : null, prev = TITLES[Math.max(0, (ni < 0 ? TITLES.length : ni) - 1)];
+  const prog = next ? clamp((nw - prev[0]) / (next[0] - prev[0]), 0, 1) : 1;
+  const inv = G.deposit + G.stockVal() + G.cryptoVal();
+  const goals = QUESTS.filter(q => !G.quests.includes(q.id)).slice(0, 3);
+  const tips = [];
+  if (!G.job && !G.biz.length) tips.push("Начни с подработки во вкладке «Работа» — так появятся первые деньги и навыки.");
+  if (G.energy < 30) tips.push("Энергия на исходе. Отдохни во вкладке «Жизнь», найми управляющего или снизь темп на работе.");
+  if (G.cash > 400000 && !G.biz.length) tips.push("Денег уже хватает на первый маленький бизнес: ПВЗ, интернет-магазин или шаурма.");
+  if (G.cash > 300000 && G.deposit + G.stockVal() < 50000) tips.push("Свободные деньги лежат без дела. Вклад или фонд акций во вкладках «Банк» и «Инвестиции».");
+  if (G.biz.some(b => b.broken > 0)) tips.push("В одном из бизнесов сломано оборудование — загляни во вкладку «Бизнес».");
+  const status = [
+    isStudent() ? "🎓 " + EDU[G.edu].t + " — до " + dateStr(EDU[G.edu].years * 365) : (G.degree ? "🎓 Диплом есть" : "🎓 Без диплома"),
+    G.job ? jobOf().icon + " " + levelOf().t : "💼 Без работы",
+    G.course ? "📚 Курс: " + COURSES.find(c => c.id === G.course.id).t : null,
+    G.biz.length ? "🏪 Бизнесов: " + G.biz.length : null,
+    "🏠 " + housingOf().t
+  ].filter(Boolean);
+  return "<div class='g'>" +
+    "<div class='g2'><div class='hero'><div class='eyebrow' style='color:var(--gold2)'>Капитал</div><div class='big'>" + money(nw) + "</div>" +
+    "<div class='row'><span class='badge'>👑 " + t + "</span><span class='badge'>⭐ " + G.xp + " XP</span><span class='badge'>💳 рейтинг " + Math.round(G.rating) + "</span></div>" +
+    (next ? "<div class='xp'><b style='width:" + prog * 100 + "%'></b></div><div style='font-size:12px;color:#C9C2B0;margin-top:5px'>До звания «" + next[1] + "»: " + money(next[0] - nw) + "</div>" : "") + "</div>" +
+    "<div class='kpis'>" + kpi("Наличные", money(G.cash), "на карте") + kpi("Вклад и инвестиции", money(inv), "вклад, акции, крипта") +
+    kpi("Доходы за месяц", money(G.lastMonth.inc, 1), "прошлый месяц") + kpi("Расходы за месяц", money(G.lastMonth.exp, 1), "прошлый месяц") +
+    kpi("Пассивный доход", money(G.passiveMonth(), 1), "в месяц") + kpi("Долги", money(G.debt()), G.loans.length + " кредит(ов)") +
+    kpi("Бизнесы", G.biz.length ? money(G.biz.reduce((a, b) => a + G.bizValue(b), 0)) : "—", G.biz.length ? "оценка стоимости" : "пока нет") +
+    kpi("Квартиры", money(G.flats.reduce((a, f) => a + f.value, 0) + (G.ownHome ? G.ownHome.value : 0)), (G.flats.length + (G.ownHome ? 1 : 0)) + " шт.") + "</div></div>" +
+    "<div class='card'><div class='row'>" + status.map(s => "<span class='pill'>" + s + "</span>").join("") + "</div>" +
+    (tips.length ? "<div style='margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--gold3);font-size:13.5px'>💡 " + tips[0] + "</div>" : "") + "</div>" +
+    "<div class='g2'><div class='card'><h3>Капитал по годам</h3><div class='legend'><span><i class='me'></i>Ты</span><span><i style='border-color:var(--job)'></i>Работа</span><span><i style='border-color:var(--biz)'></i>Бизнес</span><span><i style='border-color:var(--hyb)'></i>Гибрид</span></div><div id='chart'></div><div class='tiny'>Пунктир — типичный путь из модели Монте-Карло (10 000 жизней). Все суммы — в ценах 2026 года.</div></div>" +
+    "<div class='card'><h3>Ближайшие цели</h3>" + goals.map(q => "<div class='item'><div class='between'><span class='t'>" + q.t + "</span><span class='pill gold'>+" + q.xp + " XP</span></div></div>").join("") +
+    "<h4>Лента</h4><ul class='feed'>" + G.news.slice(0, 10).map(feedLi).join("") + "</ul></div></div></div>";
+}
+const kpi = (k, v, s) => "<div class='kpi'><div class='k'>" + k + "</div><div class='v'>" + v + "</div><div class='s'>" + s + "</div></div>";
+const feedLi = n => "<li class='" + n.tone + "'><span class='dd'>" + (() => { const d = dateOf(n.day); return d.getDate() + " " + MONTHS_G[d.getMonth()].slice(0, 3) + " " + String(d.getFullYear()).slice(2); })() + "</span><span>" + n.text + "</span></li>";
+
+function drawChart(el, big) {
+  if (!el) return;
+  const narrow = el.clientWidth < 520, Wd = narrow ? 420 : 640, H = big ? 300 : narrow ? 260 : 240, L = 48, R = 12, T = 10, B = 26, FS = narrow ? 12 : 11;
+  const yrs = TOTAL_DAYS / 365.25;
+  const me = G.hist.map(h => ({x: h.day / 365.25, y: h.nw / 1e6}));
+  const series = bench ? [["Работа", "var(--job)"], ["Бизнес", "var(--biz)"], ["Гибрид", "var(--hyb)"]].map(([k, c]) => ({c, p: bench[k].band[1].map((v, i) => ({x: i, y: v / 1e6}))})) : [];
+  const ys = me.map(p => p.y).concat(...series.map(s => s.p.map(p => p.y)));
+  const ymax = Math.max(1, ...ys) * 1.08, ymin = Math.min(0, ...ys) * 1.1;
+  const X = x => L + x / yrs * (Wd - L - R), Y = v => T + (ymax - v) * (H - T - B) / (ymax - ymin);
+  const st = niceStep((ymax - ymin) / 5);
+  let g = "";
+  for (let v = Math.ceil(ymin / st) * st; v <= ymax; v += st) g += "<line x1='" + L + "' x2='" + (Wd - R) + "' y1='" + Y(v) + "' y2='" + Y(v) + "' stroke='" + (Math.abs(v) < 1e-9 ? "#B8AE96" : "#E9E1CF") + "'/><text x='" + (L - 6) + "' y='" + (Y(v) + 4) + "' text-anchor='end' font-size='" + FS + "' fill='#6B705F'>" + (Math.abs(v) < 1e-9 ? "0" : fmt1(v) + " млн") + "</text>";
+  for (let a = 0; a <= 12; a += 2) g += "<text x='" + X(a) + "' y='" + (H - 7) + "' text-anchor='middle' font-size='" + FS + "' fill='#6B705F'>" + (18 + a) + "</text>";
+  series.forEach(s => g += "<polyline fill='none' stroke='" + s.c + "' stroke-width='2' stroke-dasharray='5 4' points='" + s.p.map(p => X(p.x) + "," + Y(p.y)).join(" ") + "'/>");
+  const pts = me.map(p => X(p.x) + "," + Y(p.y)).join(" ");
+  g += "<polygon fill='rgba(31,58,46,.08)' points='" + X(0) + "," + Y(0) + " " + pts + " " + X(me[me.length - 1].x) + "," + Y(0) + "'/>";
+  g += "<polyline fill='none' stroke='#1F3A2E' stroke-width='3' stroke-linejoin='round' points='" + pts + "'/>";
+  const lp = me[me.length - 1]; g += "<circle cx='" + X(lp.x) + "' cy='" + Y(lp.y) + "' r='5' fill='#A9822F' stroke='#FCFAF5' stroke-width='2'><title>" + fmt1(lp.y) + " млн ₽</title></circle>";
+  el.innerHTML = "<svg viewBox='0 0 " + Wd + " " + H + "' width='100%' role='img' aria-label='Капитал по годам'>" + g + "</svg>";
+}
+function niceStep(r) { const p = Math.pow(10, Math.floor(Math.log10(r))); const n = r / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
+
+// ---------- РАБОТА ----------
+function work() {
+  const st = isStudent();
+  let h = "<div class='g'>";
+  if (G.job) {
+    const J = jobOf(), L = levelOf(), next = J.levels[G.job.level + 1];
+    h += "<div class='card'><h3><span>" + J.icon + " " + L.t + "</span><span class='pill gold'>" + G.job.months + " мес. стажа</span></h3>" +
+      "<div class='muted' style='font-size:13.5px'>" + J.nuance + "</div>" +
+      "<dl class='stat' style='margin-top:10px'><dt>Доход</dt><dd>" + (J.kind === "piece" ? "≈ " + money(2300 * transportOf().courier) + " за смену" : J.kind === "freelance" ? "заказы 12–60 тыс. ₽" : money(L.pay * (G.job.k || 1) * (st && J.part ? 0.5 : 1)) + " в месяц" + (J.kind === "bonus" ? " + бонус" : J.kind === "tips" ? " + чаевые" : "")) + "</dd>" +
+      (st && J.part ? "<dt>График</dt><dd>полставки (учёба)</dd>" : "") +
+      "<dt>Навыки растут</dt><dd>" + Object.keys(J.gain).map(k => SKILLS[k]).join(", ") + "</dd></dl>" +
+      "<div class='ctrl'><span>Темп работы<div class='tiny'>Выкладываясь, быстрее растёшь и чаще получаешь повышение, но сильнее устаёшь</div></span><div class='seg'>" +
+      Object.entries(INTENSITY).map(([k, v]) => "<button class='" + (G.job.intensity === k ? "on" : "") + "' data-a='int' data-v='" + k + "'>" + v.t + "</button>").join("") + "</div></div>" +
+      (next ? "<div class='ctrl'><span>Следующая ступень: <b>" + next.t + "</b> · " + money(next.pay) + "<div class='req'><span class='" + (G.job.months >= next.months ? "ok" : "no") + "'>стаж " + next.months + " мес.</span>" + reqChips(next.req) + "</div></span></div>" : "<div class='ctrl'><span class='muted'>Это вершина карьерной лестницы в этой профессии.</span></div>") +
+      "<div style='margin-top:8px'><button class='btn r s' data-a='quit'>Уволиться</button></div></div>";
+  } else h += "<div class='card'><div class='empty'><div class='e'>💼</div><b>Сейчас ты без работы.</b><div class='tiny'>Откликнись на вакансию ниже. Ответ придёт через 3–12 дней.</div></div></div>";
+  if (G.apps.length) h += "<div class='card'><h3>Отклики</h3>" + G.apps.map(a => "<div class='item'>" + JOBS.find(j => j.id === a.id).t + " <span class='tiny'>· ответ до " + dateStr(a.day) + " · шанс ≈ " + pct(a.chance) + "</span></div>").join("") + "</div>";
+  h += "<div class='card'><h3>Вакансии</h3>" + (st ? "<div class='tiny' style='margin:-4px 0 10px'>Пока учишься, доступны подработки на полставки. Полная занятость — после учёбы.</div>" : "") +
+    JOBS.map(J => {
+      const ok = meetsReq(J.req) && (!J.degree || G.degree) && !(st && !J.part);
+      const cur = G.job && G.job.id === J.id, pending = G.apps.some(a => a.id === J.id);
+      return "<div class='item" + (cur ? " on" : "") + "'><div class='between'><span class='t'>" + J.icon + " " + J.t + "</span><span class='pill'>" + jobPayText(J) + "</span></div><div class='d'>" + J.nuance + "</div>" +
+        "<div class='req'>" + (J.part ? "<span class='ok'>можно студенту</span>" : "<span class='" + (st ? "no" : "ok") + "'>полный день</span>") + (J.degree ? "<span class='" + (G.degree ? "ok" : "no") + "'>диплом вуза</span>" : "") + reqChips(J.req) +
+        (J.levels.length > 1 ? "<span>рост до " + money(J.levels[J.levels.length - 1].pay) + "</span>" : "") + "</div>" +
+        "<div style='margin-top:8px'>" + (cur ? "<span class='pill good'>Ты здесь работаешь</span>" : "<button class='btn s' data-a='apply' data-v='" + J.id + "'" + (!ok || pending ? " disabled" : "") + ">" + (pending ? "Ждём ответа" : "Откликнуться") + "</button>") + "</div></div>";
+    }).join("") + "</div></div>";
+  return h;
+}
+const reqChips = req => Object.entries(req || {}).map(([k, v]) => k === "age" ? "<span class='" + (ageOf(G.day) >= v ? "ok" : "no") + "'>возраст " + v + "+</span>" : "<span class='" + (G.skills[k] >= v ? "ok" : "no") + "'>" + SKILLS[k] + " " + v + "+</span>").join("");
+
+// ---------- БИЗНЕС ----------
+function biz() {
+  let h = "<div class='g'><div class='card'><div class='between'><div><h3 style='margin:0'>Мои бизнесы</h3><div class='tiny'>Каждый день считается выручка, расходы и поток клиентов</div></div><button class='btn g' data-a='wz'>＋ Открыть бизнес</button></div></div>";
+  if (!G.biz.length) h += "<div class='card'><div class='empty'><div class='e'>🏪</div><b>Пока нет ни одного бизнеса</b><div class='tiny' style='max-width:420px;margin:6px auto 0'>Выбери тип, место, оборудование, команду и деньги на запуск. Первые месяцы почти любой бизнес в минусе — клиенты приходят постепенно.</div></div>" +
+    "<div class='g3' style='margin-top:6px'>" + Object.values(BIZ).map(T => "<div class='item'><div class='t'>" + T.icon + " " + T.t + "</div><div class='d'>" + T.d + "</div><div class='req'><span>запуск от " + money(T.open + T.equip.used) + "</span></div></div>").join("") + "</div></div>";
+  for (const b of G.biz) h += bizCard(b);
+  return h + "</div>";
+}
+function bizCard(b) {
+  const T = BIZ[b.type], L = locOf(b), dom = dateOf(G.day).getDate(), d = dom === 1 ? 30 : dom - 1;
+  const ms = b.mstat, last = b.last;
+  const eqLbl = {used: "б/у", new: "новое", lease: "лизинг"}[b.equip.mode];
+  const pills = [
+    "<span class='stars' title='Репутация'>" + stars(b.rep) + "</span>",
+    b.ramp < 0.99 ? "<span class='pill'>раскрутка " + pct(b.ramp) + "</span>" : "",
+    (!T.studio && !L.noStaff && b.staff === 0 && !b.ownerWorks && !(b.partner && b.partner.kind === "friend")) ? "<span class='pill bad pulse'>⚠️ нет персонала — бизнес стоит</span>" : "",
+    T.online && b.flagStock ? "<span class='pill bad pulse'>📦 нет товара</span>" : "",
+    b.broken > 0 ? "<span class='pill bad pulse'>🔧 простой " + (b.broken > 90 ? "— нужен ремонт" : b.broken + " дн.") + "</span>" : "",
+    b.franchise ? "<span class='pill gold'>франшиза</span>" : "",
+    b.frOut ? "<span class='pill gold'>🌍 франчайзи: " + b.frOut + "</span>" : "",
+    b.partner ? "<span class='pill'>🤝 " + b.partner.name + " · " + pct(b.partner.share) + "</span>" : "",
+    b.evDays > 0 ? "<span class='pill " + (b.evMult >= 1 ? "good" : "bad") + "'>" + (b.evMult >= 1 ? "▲" : "▼") + " событие: " + b.evDays + " дн.</span>" : ""
+  ].join(" ");
+  let h = "<div class='card'><div class='biz-head'><div class='biz-ico'>" + T.icon + "</div><div style='flex:1;min-width:0'><h3 style='margin:0'>" + esc(b.name) + "</h3><div class='tiny'>" + L.t + " · открыт " + dateStr(b.opened) + "</div></div></div>" +
+    "<div class='row' style='margin:8px 0'>" + pills + "</div>" +
+    "<div class='kpis'>" + kpi("Выручка за месяц", money(ms.rev, 1), "с 1-го числа") + kpi("Прибыль за месяц", "<span class='" + (ms.profit >= 0 ? "good" : "bad") + "'>" + money(ms.profit, 1) + "</span>", "до доли партнёра") +
+    kpi("Прошлый месяц", last ? "<span class='" + (last.owner >= 0 ? "good" : "bad") + "'>" + money(last.owner, 1) + "</span>" : "—", "твоя прибыль") +
+    kpi(T.studio ? "Загрузка" : "Клиентов в день", T.studio ? pct(b.util) : Math.round(ms.cust / d), T.studio ? "заказы у команды" : ms.lost > ms.cust * 0.1 ? "<span class='bad'>теряешь " + Math.round(ms.lost / d) + " в день — не хватает рук</span>" : "без очередей") + "</div>";
+  // управление
+  const cap = T.studio ? "" : L.noStaff ? "склад оператора" : L.cap ? "до " + L.cap + " заказов в день" : "каждый — до " + T.perStaff + " клиентов в день";
+  h += "<div style='margin-top:8px'>" +
+    (L.noStaff ? "" : ctrlRow((T.studio ? "Разработчики" : T.staffPct ? "Мастера" : "Сотрудники") + "<div class='tiny'>" + cap + (T.staffPct ? " · получают " + pct(T.staffPct) + " выручки" : " · " + money(T.staffPay * PAY_LVL[b.pay].k) + " в месяц") + "</div>",
+      "<span class='stepper'><button data-a='bstaff' data-id='" + b.id + "' data-v='-1'>−</button><b>" + b.staff + "</b><button data-a='bstaff' data-id='" + b.id + "' data-v='1'>+</button></span>")) +
+    (L.noStaff ? "" : ctrlRow("Зарплаты<div class='tiny'>Ниже рынка — уходят и воруют, выше — лучше сервис</div>", "<div class='seg'>" + Object.entries(PAY_LVL).map(([k, v]) => "<button class='" + (b.pay === k ? "on" : "") + "' data-a='bpay' data-id='" + b.id + "' data-v='" + k + "'>" + v.t.split(" ")[0] + (k === "mkt" ? " рынку" : "") + "</button>").join("") + "</div>")) +
+    ctrlRow("Ты работаешь здесь сам<div class='tiny'>Экономия на персонале, но энергия −0,65 в день" + (G.job ? " · с основной работой — только по вечерам" : "") + "</div>", toggle("bowner", b.id, b.ownerWorks)) +
+    ctrlRow("Управляющий · " + money(T.mgr || MANAGER_PAY) + "/мес<div class='tiny'>Снимает с тебя нагрузку, меньше воровства, сервис лучше</div>", toggle("bmgr", b.id, b.manager)) +
+    ctrlRow("Реклама в месяц<div class='tiny'>Больше клиентов; эффект сильнее с навыком маркетинга</div>", "<span class='stepper'><button data-a='bmkt' data-id='" + b.id + "' data-v='-1'>−</button><b style='min-width:70px'>" + money(b.marketing, 1) + "</b><button data-a='bmkt' data-id='" + b.id + "' data-v='1'>+</button></span>") +
+    (T.online ? ctrlRow("Товар на складе: <b>" + money(b.inv) + "</b><div class='tiny'>Закончится товар — продажи встанут. Автозакупка тратит деньги со счёта.</div>", toggle("bauto", b.id, b.autoBuy, "Авто") + " <button class='btn o s' data-a='binv' data-id='" + b.id + "'>+100 тыс.</button>") : "") +
+    (T.studio ? ctrlRow("Ждём оплаты от клиентов<div class='tiny'>Деньги приходят примерно через месяц после работы</div>", "<b>" + money(b.recv) + "</b>") : "") +
+    (T.pvz ? ctrlRow("Ставка маркетплейса за посылку", "<b>" + fmt1(T.check * b.pvzRate) + " ₽</b>") : "") +
+    ctrlRow("Оборудование: " + T.equip.t + "<div class='tiny'>" + eqLbl + (b.equip.mode === "lease" ? (b.equip.leaseLeft > 0 ? " · осталось " + b.equip.leaseLeft + " платежей по " + money(T.equip.lease) : " · выкуплено") : b.equip.mode === "new" ? (b.equip.age < b.equip.warranty ? " · на гарантии" : " · гарантия кончилась") : " · ломается чаще") + "</div>",
+      b.equip.mode === "used" ? "<button class='btn o s' data-a='bnewEq' data-id='" + b.id + "'>Новое за " + money(T.equip.new) + "</button>" : "") +
+    "</div>";
+  // прокачка
+  h += "<h4>Прокачка</h4><div class='ups'>" + UP_KEYS.map(k => {
+    const lv = b.up[k], cost = UP_COST[k][lv];
+    return "<div class='up'><span><b>" + T.up[k] + "</b><span class='lv'>" + [0, 1, 2].map(i => "<i class='" + (i < lv ? "on" : "") + "'></i>").join("") + "</span><div class='tiny'>" + UP_EFFECT[k] + "</div></span>" +
+      (lv < 3 ? "<button class='btn s' data-a='bup' data-id='" + b.id + "' data-v='" + k + "'" + (G.cash < cost ? " disabled" : "") + ">" + money(cost) + "</button>" : "<span class='pill good'>максимум</span>") + "</div>";
+  }).join("") + "</div>";
+  h += "<div class='row' style='margin-top:12px'><button class='btn o s' data-a='bsell' data-id='" + b.id + "'>Продать за ≈ " + money(G.bizValue(b) * 0.8) + "</button><button class='btn r s' data-a='bclose' data-id='" + b.id + "'>Закрыть</button></div></div>";
+  return h;
+}
+const ctrlRow = (l, r) => "<div class='ctrl'><span>" + l + "</span><span>" + r + "</span></div>";
+const toggle = (a, id, on, lbl) => "<div class='seg'><button class='" + (on ? "on" : "") + "' data-a='" + a + "' data-id='" + id + "' data-v='1'>" + (lbl || "Да") + "</button><button class='" + (!on ? "on" : "") + "' data-a='" + a + "' data-id='" + id + "' data-v='0'>Нет</button></div>";
+
+// ---------- мастер открытия бизнеса ----------
+function wzOpen() { W = {step: 0, type: null, loc: null, equip: "used", staff: 1, ownerWorks: !G.job, marketing: 20000, franchise: false, fin: "own"}; if (G.speed) G.resume = G.speed; G.speed = 0; modalKind = "wz"; wzRender(); $("ov").classList.remove("hidden"); }
+function wzCost(w) {
+  const T = BIZ[w.type]; if (!T) return {total: 0};
+  const eq = w.equip === "lease" ? 0 : T.equip[w.equip];
+  const fr = w.franchise ? T.franchise.fee : 0, stock = T.online ? 100000 : 0;
+  return {open: T.open, eq, fr, stock, total: T.open + eq + fr + stock};
+}
+function estBiz(w) {
+  const T = BIZ[w.type], L = T.locs.find(l => l.id === w.loc), sk = G.skills;
+  let seas = T.season.reduce((a, x) => a + x, 0) / 12;
+  if (L.seasonal) seas *= (5 * 1.9 + 7 * 0.3) / 12; if (L.summer) seas *= (10 + 2 * L.summer) / 12;
+  const wk = (5 + 2 * (L.weekend || 1)) / 7;
+  const mkt = 1 + (T.mktK || 1) * 0.22 * Math.log1p(w.marketing / 15000) * (0.6 + 0.08 * sk.mkt);
+  const extra = (w.franchise ? T.franchise.boost : 1) * DIFF[G.diff].demand * (1 + 0.02 * sk.sales);
+  const hands = w.ownerWorks ? (G.job ? 0.35 : 1) * (isStudent() ? 0.6 : 1) : 0;
+  const fr = w.fin === "friend" ? 0.8 : 0;
+  let rev, cust;
+  if (T.studio) { const itS = Math.max(sk.it, w.fin === "friend" ? 6 : 0); const devs = w.staff + (itS >= 4 ? hands + fr : 0); rev = devs * 7400 * (0.55 + 0.07 * itS) * 0.6 * seas * L.traffic * (5 * 1.35 + 2 * 0.15) / 7 * 30.4; cust = devs; }
+  else {
+    const dem = T.base * L.traffic * seas * wk * mkt * extra * (L.grow ? 1.6 : 1);
+    let cap = (w.staff + hands + fr) * T.perStaff; if (L.noStaff) cap = 1e9; if (L.cap) cap = L.cap;
+    cust = Math.min(dem, cap); rev = cust * T.check * 30.4;
+  }
+  const staff = T.staffPct ? rev * T.staffPct : w.staff * T.staffPay;
+  const cost = rev * (T.cogs + (T.fee || 0) + (L.revPct || 0) + 0.06 + (w.franchise ? T.franchise.royalty : 0)) + (L.perOrder || 0) * cust * 30.4 + staff + L.rent + T.util + w.marketing + (w.equip === "lease" ? T.equip.lease : 0);
+  return {rev, profit: rev - cost, cust, fixed: L.rent + T.util + w.marketing + staff + (w.equip === "lease" ? T.equip.lease : 0)};
+}
+function wzRender() {
+  const w = W, steps = ["Тип", "Место", "Оборудование", "Команда", "Деньги"];
+  let h = "<div class='eyebrow'>Новый бизнес · шаг " + (w.step + 1) + " из 5 — " + steps[w.step] + "</div><div class='wz-steps'>" + steps.map((s, i) => "<i class='" + (i <= w.step ? "on" : "") + "'></i>").join("") + "</div>";
+  const T = BIZ[w.type];
+  if (w.step === 0) {
+    h += "<h2>Чем займёмся?</h2><div class='choices'>" + Object.entries(BIZ).map(([k, B]) => {
+      const okReq = !B.req || meetsReq(B.req);
+      return "<button data-a='wzSet' data-k='type' data-v='" + k + "'><b>" + B.icon + " " + B.t + "</b><small>" + B.d + "<br>Запуск от " + money(B.open + B.equip.used) + (okReq ? "" : " · <span class='bad'>нужен IT 4+ (или соучредитель-программист)</span>") + "</small></button>";
+    }).join("") + "</div>";
+  } else if (w.step === 1) {
+    h += "<h2>" + T.icon + " Где откроемся?</h2><p class='muted'>От места зависит поток людей, аренда и сезонность.</p><div class='choices'>" + T.locs.map(L => "<button data-a='wzSet' data-k='loc' data-v='" + L.id + "'><b>" + L.t + "</b><small>" + L.d + "<br>Аренда " + (L.rent ? money(L.rent) + "/мес" : "нет") + (L.revPct ? " + " + pct(L.revPct) + " выручки" : "") + " · поток ×" + fmt1(L.traffic) + "</small></button>").join("") + "</div>";
+  } else if (w.step === 2) {
+    const E = T.equip;
+    h += "<h2>" + E.t + "</h2><div class='choices'>" +
+      eqBtn("used", "Б/у — " + money(E.used), "Дёшево, но ломается в 5 раз чаще. Ремонт за твой счёт, бизнес простаивает.") +
+      eqBtn("new", "Новое — " + money(E.new), "Надёжно, гарантия год. Клиентам нравится — репутация чуть выше.") +
+      eqBtn("lease", "Лизинг — " + money(E.lease) + " в месяц × 24", "Без вложений сейчас, ремонт за счёт лизинга. В сумме переплата ≈ " + pct(E.lease * 24 / E.new - 1) + ".") + "</div>" +
+      (T.franchise && T.franchise.fee ? "<div class='ctrl' style='margin-top:12px'><span><b>Открыть по франшизе</b><div class='tiny'>Взнос " + money(T.franchise.fee) + ", роялти " + pct(T.franchise.royalty) + " выручки. Узнаваемый бренд: поток ×" + fmt1(T.franchise.boost) + " и быстрее раскрутка.</div></span>" + "<div class='seg'><button class='" + (w.franchise ? "on" : "") + "' data-a='wzSet' data-k='franchise' data-v='1' data-stay='1'>Да</button><button class='" + (!w.franchise ? "on" : "") + "' data-a='wzSet' data-k='franchise' data-v='0' data-stay='1'>Нет</button></div></div>" : "") +
+      "<div class='choices'><button class='main' data-a='wzNext'>Дальше →</button></div>";
+  } else if (w.step === 3) {
+    const L = T.locs.find(l => l.id === w.loc), e = estBiz(w);
+    h += "<h2>Команда и реклама</h2>" +
+      (L.noStaff ? "<p class='muted'>Склад и упаковку делает оператор — персонал не нужен.</p>" : ctrlRow((T.studio ? "Разработчики" : T.staffPct ? "Мастера" : "Сотрудники") + "<div class='tiny'>" + (T.staffPct ? "получают " + pct(T.staffPct) + " выручки" : money(T.staffPay) + " в месяц каждый") + "</div>", "<span class='stepper'><button data-a='wzNum' data-k='staff' data-v='-1'>−</button><b>" + w.staff + "</b><button data-a='wzNum' data-k='staff' data-v='1'>+</button></span>")) +
+      ctrlRow("Работать самому<div class='tiny'>" + (G.job ? "Есть основная работа — только по вечерам" : "Полный день в своём деле") + ", энергия −0,65 в день</div>", "<div class='seg'><button class='" + (w.ownerWorks ? "on" : "") + "' data-a='wzSet' data-k='ownerWorks' data-v='1' data-stay='1'>Да</button><button class='" + (!w.ownerWorks ? "on" : "") + "' data-a='wzSet' data-k='ownerWorks' data-v='0' data-stay='1'>Нет</button></div>") +
+      ctrlRow("Реклама в месяц", "<span class='stepper'><button data-a='wzNum' data-k='marketing' data-v='-10000'>−</button><b style='min-width:70px'>" + money(w.marketing, 1) + "</b><button data-a='wzNum' data-k='marketing' data-v='10000'>+</button></span>") +
+      "<div class='est'><div class='eyebrow'>Прогноз, когда раскрутимся (≈ через " + Math.round(T.rampDays / 30) + " мес.)</div><dl class='stat' style='margin-top:6px'><dt>" + (T.studio ? "Разработчиков" : "Клиентов в день") + "</dt><dd>" + Math.round(e.cust) + "</dd><dt>Выручка в месяц</dt><dd>" + money(e.rev, 1) + "</dd><dt>Постоянные расходы</dt><dd>" + money(e.fixed, 1) + "</dd><dt>Прибыль в месяц</dt><dd class='" + (e.profit >= 0 ? "good" : "bad") + "'>" + money(e.profit, 1) + "</dd></dl><div class='tiny'>В первые месяцы клиентов вдвое меньше. Это оценка без случайностей — жизнь внесёт поправки.</div></div>" +
+      "<div class='choices'><button class='main' data-a='wzNext'>Дальше →</button></div>";
+  } else if (w.step === 4) {
+    const c = wzCost(w), e = estBiz(w), reserve = e.fixed * 3, invShare = clamp(0.42 - 0.02 * G.skills.fin, 0.25, 0.45);
+    const bankLim = creditLimit("biz"), bankOk = G.rating >= BANKS.biz.minRating && (G.skills.fin >= 2 || G.biz.length > 0);
+    const needIt = T.req && !meetsReq(T.req);
+    h += "<h2>Деньги на запуск</h2><dl class='stat'><dt>Ремонт и запуск</dt><dd>" + money(c.open) + "</dd>" + (c.eq ? "<dt>Оборудование</dt><dd>" + money(c.eq) + "</dd>" : "") + (c.fr ? "<dt>Взнос за франшизу</dt><dd>" + money(c.fr) + "</dd>" : "") + (c.stock ? "<dt>Первая партия товара</dt><dd>" + money(c.stock) + "</dd>" : "") +
+      "<dt><b>Итого</b></dt><dd><b>" + money(c.total) + "</b></dd><dt>Советуем запас на 3 месяца</dt><dd>" + money(reserve) + "</dd><dt>У тебя на карте</dt><dd>" + money(G.cash) + "</dd></dl>" +
+      "<div class='choices'>" +
+      finBtn("own", "Только свои деньги", "Вся прибыль твоя, весь риск тоже.", G.cash >= c.total && !needIt) +
+      finBtn("loan", "Кредит в «Деловом банке» под 14%", bankOk ? "Банк даст до " + money(bankLim) + ". Возьмём недостающее + запас: " + money(Math.min(bankLim, Math.max(0, c.total - G.cash) + reserve)) + " на 3 года." : "Нужны рейтинг 600+ и Финансы 2+ (бизнес-план) или работающий бизнес.", bankOk && G.cash + bankLim >= c.total && !needIt) +
+      finBtn("investor", "Инвестор за долю " + pct(invShare), "Он даёт все " + money(c.total + reserve) + " и забирает " + pct(invShare) + " прибыли. Убытки — твои. С навыком финансов доля меньше.", !needIt) +
+      finBtn("friend", "Друг-соучредитель 50/50", "Вкладывает половину, работает вместе с тобой и делит прибыль и убытки пополам." + (T.studio ? " Он программист (IT 6)." : ""), G.cash >= c.total / 2) +
+      "</div>";
+  }
+  if (w.step > 0) h += "<div class='choices'><button data-a='wzBack'>← Назад</button></div>";
+  h += "<div class='choices'><button data-a='wzClose'>Отмена</button></div>";
+  $("modal").innerHTML = h;
+}
+const eqBtn = (k, t, d) => "<button class='" + (W.equip === k ? "main" : "") + "' data-a='wzSet' data-k='equip' data-v='" + k + "' data-stay='1'><b>" + t + "</b><small>" + d + "</small></button>";
+const finBtn = (k, t, d, ok) => "<button data-a='wzFin' data-v='" + k + "'" + (ok ? "" : " disabled") + "><b>" + t + "</b><small>" + d + "</small></button>";
+function wzFinish(fin) {
+  const w = W, T = BIZ[w.type], c = wzCost(w), e = estBiz(w), reserve = e.fixed * 3;
+  let partner = null;
+  if (fin === "own") spend(c.total);
+  if (fin === "loan") { const amt = Math.min(creditLimit("biz"), Math.max(0, c.total - G.cash) + reserve); takeLoan("biz", amt, 36); spend(c.total); }
+  if (fin === "investor") { const sh = clamp(0.42 - 0.02 * G.skills.fin, 0.25, 0.45); G.cash += reserve; partner = {kind: "investor", share: sh, name: "Инвестор"}; }
+  if (fin === "friend") { spend(c.total / 2); partner = {kind: "friend", share: 0.5, name: "Друг-соучредитель", it: T.studio ? 6 : 0}; }
+  const n = G.biz.filter(b => b.type === w.type).length;
+  const b = openBiz({type: w.type, loc: w.loc, equip: w.equip, staff: w.staff, ownerWorks: w.ownerWorks, marketing: w.marketing, franchise: w.franchise, partner, name: T.t + (n ? " №" + (n + 1) : "")});
+  if (T.online) b.inv = c.stock;
+  modalKind = null; $("ov").classList.add("hidden"); G.speed = G.resume || 0; TAB = "biz"; render(true); renderHdr();
+}
+
+// ---------- БАНК ----------
+function bank() {
+  const r = G.rating, rl = r >= 750 ? "отличный" : r >= 650 ? "хороший" : r >= 560 ? "средний" : r >= 450 ? "слабый" : "плохой";
+  let h = "<div class='g'><div class='g2'><div class='card'><h3>Кредитный рейтинг <span class='pill gold'>" + Math.round(r) + " · " + rl + "</span></h3><div class='bar gold'><b style='width:" + (r - 300) / 5.5 + "%'></b></div>" +
+    "<div class='tiny' style='margin-top:8px'>Растёт на +3 за каждый вовремя оплаченный платёж. Просрочка: −35. Каждый заём в МФО: −20. От рейтинга зависят лимиты и одобрение.</div></div>" +
+    "<div class='card'><h3>Вклад <span class='pill good'>" + fmt1((0.035 + G.depBonus) * 100) + "% годовых сверх инфляции</span></h3><div style='font:700 30px Cormorant Garamond'>" + money(G.deposit) + "</div><div class='tiny'>Проценты — раз в месяц. Если на карте не хватит денег, банк сам возьмёт со вклада.</div>" +
+    "<div class='row' style='margin-top:10px'>" + [10000, 100000, 1000000].map(v => "<button class='btn s' data-a='dep' data-v='" + v + "'" + (G.cash < v ? " disabled" : "") + ">+" + money(v, 1) + "</button>").join("") + "<button class='btn s' data-a='dep' data-v='all'" + (G.cash <= 0 ? " disabled" : "") + ">Всё</button></div>" +
+    "<div class='row' style='margin-top:6px'>" + [10000, 100000].map(v => "<button class='btn o s' data-a='dep' data-v='-" + v + "'" + (G.deposit < v ? " disabled" : "") + ">−" + money(v, 1) + "</button>").join("") + "<button class='btn o s' data-a='dep' data-v='-all'" + (G.deposit <= 0 ? " disabled" : "") + ">Снять всё</button></div></div></div>";
+  h += "<div class='card'><h3>Мои кредиты</h3>" + (G.loans.length ? "<table class='t'><tr><th>Банк</th><th class='n'>Долг</th><th class='n'>Ставка</th><th class='n'>Платёж</th><th></th></tr>" + G.loans.map(l => "<tr><td>" + BANKS[l.bank].t + "</td><td class='n'>" + money(l.principal) + "</td><td class='n'>" + (l.bank === "mfo" ? "0,8%/день" : fmt1(l.rate * 100) + "%") + "</td><td class='n'>" + (l.bank === "mfo" ? money(l.principal * 1.24) + " через месяц" : money(l.pay) + "/мес") + "</td><td class='n'><button class='btn o s' data-a='repay' data-id='" + l.id + "'" + (G.cash < Math.min(l.principal, 100000) ? " disabled" : "") + ">" + (G.cash >= l.principal ? "Погасить" : "−100 тыс.") + "</button></td></tr>").join("") + "</table>" : "<div class='tiny'>Кредитов нет. Долг — это рычаг: ускоряет рост, но и падение.</div>") + "</div>";
+  h += "<div class='card'><h3>Предложения банков</h3>" + ["people", "biz", "mfo"].map(k => {
+    const B = BANKS[k], lim = creditLimit(k);
+    const ok = k === "mfo" ? true : k === "people" ? r >= B.minRating && (G.lastMonth.inc > 0 || G.job) : r >= B.minRating && (G.skills.fin >= 2 || G.biz.length > 0);
+    return "<div class='item'><div class='between'><span class='t'>" + B.t + "</span><span class='pill " + (k === "mfo" ? "bad" : "") + "'>" + (k === "mfo" ? "0,8% в день" : pct(B.rate) + " годовых") + "</span></div><div class='d'>" + B.d + "</div>" +
+      "<div class='row' style='margin-top:8px'>" + (k === "mfo" ? [30000, 60000] : [0.25, 0.5, 1].map(x => Math.round(lim * x / 10000) * 10000)).filter(v => v > 0).map(v => "<button class='btn " + (k === "mfo" ? "r" : "o") + " s' data-a='loan' data-b='" + k + "' data-v='" + v + "'" + (ok ? "" : " disabled") + ">Взять " + money(v, 1) + "</button>").join("") +
+      (ok ? "" : "<span class='tiny bad'>Сейчас не одобрят</span>") + "</div></div>";
+  }).join("") + "</div></div>";
+  return h;
+}
+
+// ---------- ИНВЕСТИЦИИ ----------
+function inv() {
+  const trade = (a, list, sell) => list.map(v => "<button class='btn " + (sell ? "o " : "") + "s' data-a='" + a + "' data-v='" + (sell ? "-" : "") + v + "'" + ((sell ? (a === "stk" ? G.stockVal() : G.cryptoVal()) < (v === "all" ? 1 : v) : G.cash < (v === "all" ? 1 : v)) ? " disabled" : "") + ">" + (sell ? "−" : "+") + (v === "all" ? "всё" : money(v, 1)) + "</button>").join("");
+  let h = "<div class='g'><div class='g2'><div class='card'><h3>📈 Индексный фонд акций <span class='pill " + (G.regime === "crash" ? "bad" : G.regime === "recover" ? "good" : "") + "'>" + (G.regime === "crash" ? "обвал" : G.regime === "recover" ? "восстановление" : "спокойный рынок") + "</span></h3>" +
+    "<div style='font:700 30px Cormorant Garamond'>" + money(G.stockVal()) + "</div><div class='tiny'>Сотни крупных компаний в одной покупке. В среднем +5,3% в год сверх инфляции, но бывают падения на 30%. Комиссия 0,3%.</div>" +
+    "<div class='row' style='margin-top:10px'>" + trade("stk", [10000, 100000, 1000000]) + "</div><div class='row' style='margin-top:6px'>" + trade("stk", [10000, 100000, "all"], true) + "</div></div>" +
+    "<div class='card'><h3>🪙 Криптовалюта</h3><div style='font:700 30px Cormorant Garamond'>" + money(G.cryptoVal()) + "</div><div class='tiny'>Может вырасти вдвое за месяц — и упасть на 60% за неделю. Средняя доходность ≈ 0. Комиссия 1%.</div>" +
+    "<div class='row' style='margin-top:10px'>" + trade("cry", [10000, 100000]) + "</div><div class='row' style='margin-top:6px'>" + trade("cry", [10000, "all"], true) + "</div></div></div>";
+  h += "<div class='card'><h3>🏠 Недвижимость</h3><div class='tiny' style='margin:-4px 0 8px'>Квартира под сдачу приносит аренду (минус 15% на налоги и ремонт) и медленно дорожает. Ипотека — 10% годовых, взнос от 20%, нужен рейтинг 620+.</div>" +
+    FLATS.map(F => {
+      const down = F.price * 0.2, mortOk = G.rating >= 620 && G.cash >= down && (G.lastMonth.inc > F.price * 0.8 * 0.0097 * 1.6);
+      return "<div class='item'><div class='between'><span class='t'>" + F.t + "</span><span class='pill'>" + money(F.price) + "</span></div><div class='d'>Аренда " + money(F.rent) + "/мес" + (F.daily ? " (посуточно: летом больше, нестабильно)" : "") + " · доходность ≈ " + fmt1(F.rent * 12 * 0.85 / F.price * 100) + "% в год</div>" +
+        "<div class='row' style='margin-top:8px'><button class='btn s' data-a='flat' data-v='" + F.id + "' data-m='cash'" + (G.cash < F.price ? " disabled" : "") + ">За наличные</button><button class='btn o s' data-a='flat' data-v='" + F.id + "' data-m='mort'" + (mortOk ? "" : " disabled") + ">Ипотека, взнос " + money(down, 1) + "</button>" +
+        (!G.ownHome && !F.daily ? "<button class='btn o s' data-a='flat' data-v='" + F.id + "' data-m='home'" + (G.cash < F.price && !mortOk ? " disabled" : "") + ">Купить, чтобы жить</button>" : "") + "</div></div>";
+    }).join("") + "</div>";
+  if (G.flats.length || G.ownHome) h += "<div class='card'><h3>Моя недвижимость</h3><table class='t'>" + (G.ownHome ? "<tr><td>🏡 Своя квартира (живу)</td><td class='n'>" + money(G.ownHome.value) + "</td><td></td></tr>" : "") +
+    G.flats.map((f, i) => "<tr><td>" + FLATS.find(x => x.id === f.id).t + (f.vacant ? " <span class='pill bad'>пустует</span>" : "") + "</td><td class='n'>" + money(f.value) + "</td><td class='n'><button class='btn o s' data-a='sellflat' data-v='" + i + "'>Продать</button></td></tr>").join("") + "</table></div>";
+  return h + "</div>";
+}
+
+// ---------- УЧЁБА ----------
+const SKILL_D = {sales: "чаевые, бонусы, торг с арендодателем, поток клиентов", mgmt: "команда, управляющие должности, проверки", fin: "кредиты, налоги, себестоимость, доля инвестору", it: "работа разработчиком, IT-студия", mkt: "отдача от рекламы, фриланс SMM, интернет-магазин"};
+function learn() {
+  let h = "<div class='g'><div class='g2'><div class='card'><h3>Навыки</h3>" + Object.entries(SKILLS).map(([k, t]) => "<div style='margin:8px 0'><div class='between'><b>" + t + "</b><span>" + fmt1(G.skills[k]) + " / 10</span></div><div class='bar'><b style='width:" + G.skills[k] * 10 + "%'></b></div><div class='tiny'>Влияет на: " + SKILL_D[k] + "</div></div>").join("") + "</div>" +
+    "<div class='card'><h3>Образование</h3><div class='item on'><div class='t'>" + EDU[G.edu].t + "</div><div class='d'>" + EDU[G.edu].d + "</div>" +
+    (isStudent() ? "<div class='bar gold' style='margin-top:8px'><b style='width:" + G.day / (EDU[G.edu].years * 365) * 100 + "%'></b></div><div class='tiny'>Выпуск: " + dateStr(EDU[G.edu].years * 365) + "</div>" : "<div class='req'><span class='" + (G.degree ? "ok" : "no") + "'>" + (G.degree ? "диплом вуза" : "без вузовского диплома") + "</span></div>") + "</div>" +
+    (G.course ? (() => { const C = COURSES.find(c => c.id === G.course.id), left = G.course.end - G.day; return "<h4>Сейчас учусь</h4><div class='item'><div class='t'>📚 " + C.t + "</div><div class='bar gold' style='margin-top:6px'><b style='width:" + (1 - left / C.days) * 100 + "%'></b></div><div class='tiny'>Осталось " + left + " дн. · энергия −0,28 в день</div></div>"; })() : "") + "</div></div>";
+  h += "<div class='card'><h3>Курсы</h3><div class='tiny' style='margin:-4px 0 8px'>Одновременно — один курс. Учёба вечерами отнимает энергию.</div>" + COURSES.map(C => {
+    const done = G.coursesDone.includes(C.id), ok = meetsReq(C.req) && !G.course && !done && G.cash >= C.cost;
+    return "<div class='item" + (done ? " on" : "") + "'><div class='between'><span class='t'>" + C.t + "</span><span class='pill'>" + money(C.cost) + " · " + C.days + " дн.</span></div><div class='req'>" +
+      Object.entries(C.gain).map(([k, v]) => "<span class='ok'>" + SKILLS[k] + " +" + fmt1(v) + "</span>").join("") + reqChips(C.req) + (C.flag ? "<span>разработчикам +15% к зарплате</span>" : "") + "</div>" +
+      "<div style='margin-top:8px'>" + (done ? "<span class='pill good'>Пройден</span>" : "<button class='btn s' data-a='course' data-v='" + C.id + "'" + (ok ? "" : " disabled") + ">Записаться</button>") + "</div></div>";
+  }).join("") + "</div></div>";
+  return h;
+}
+
+// ---------- ЖИЗНЬ ----------
+function life() {
+  const H = housingOf(), T = transportOf();
+  let regen = 1.05 + H.en + T.en + G.perks.reduce((a, p) => a + PERKS.find(x => x.id === p).en, 0), drain = 0;
+  if (isStudent()) drain += EDU[G.edu].drain;
+  if (G.job) drain += jobOf().stress * INTENSITY[G.job.intensity].e * (isStudent() && jobOf().part ? 0.55 : 0.9);
+  if (G.course) drain += 0.28;
+  for (const b of G.biz) drain += (b.ownerWorks ? 0.65 / (b.partner && b.partner.kind === "friend" ? 1.6 : 1) : 0) + (b.manager ? 0 : 0.2);
+  const bal = regen - drain;
+  let h = "<div class='g'><div class='card'><h3>Энергия и настроение</h3><div class='g2'><div><div class='between'><b>⚡ Энергия</b><span>" + Math.round(G.energy) + "</span></div><div class='bar'><b style='width:" + G.energy + "%'></b></div></div><div><div class='between'><b>🙂 Настроение</b><span>" + Math.round(G.mood) + "</span></div><div class='bar gold'><b style='width:" + G.mood + "%'></b></div></div></div>" +
+    "<div class='est'><dl class='stat'><dt>Восстановление в день</dt><dd class='good'>+" + fmt1(regen) + "</dd><dt>Нагрузка в день (учёба, работа, курсы, бизнесы)</dt><dd class='bad'>−" + fmt1(drain) + "</dd><dt><b>Баланс</b></dt><dd class='" + (bal >= 0 ? "good" : "bad") + "'>" + (bal >= 0 ? "+" : "") + fmt1(bal) + "</dd></dl>" +
+    (bal < 0 ? "<div class='tiny bad'>При таком темпе выгорание через " + Math.max(1, Math.round(G.energy / -bal)) + " дн. Найми управляющего, сбавь темп или отдохни.</div>" : "") + "</div>" +
+    "<div class='row' style='margin-top:10px'><button class='btn s' data-a='rest' data-v='weekend'" + (G.cash < 15000 ? " disabled" : "") + ">Выходные за городом · 15 тыс. ₽ · ⚡+20</button><button class='btn g s' data-a='rest' data-v='vac'" + (G.cash < 120000 || G.vacation > 0 ? " disabled" : "") + ">Отпуск 2 недели · 120 тыс. ₽</button></div></div>";
+  h += "<div class='g2'><div class='card'><h3>Жильё</h3>" + HOUSING.map(x => {
+    const can = (!x.student || isStudent()) && (!x.own || G.ownHome);
+    return "<div class='item" + (G.housing === x.id ? " on" : "") + "'><div class='between'><span class='t'>" + x.t + "</span><span class='pill'>" + (x.cost ? money(x.cost) + "/мес" : "бесплатно") + "</span></div><div class='d'>" + x.d + "</div>" +
+      (G.housing === x.id ? "" : "<div style='margin-top:6px'><button class='btn o s' data-a='house' data-v='" + x.id + "'" + (can ? "" : " disabled") + ">Переехать</button></div>") + "</div>";
+  }).join("") + "</div>";
+  h += "<div class='card'><h3>Транспорт</h3>" + TRANSPORT.map(x => "<div class='item" + (G.transport === x.id ? " on" : "") + "'><div class='between'><span class='t'>" + x.t + "</span><span class='pill'>" + (x.buy ? money(x.buy) : "") + (x.month ? " · " + money(x.month) + "/мес" : "") + "</span></div><div class='d'>" + x.d + "</div>" +
+    (G.transport === x.id ? "" : "<div style='margin-top:6px'><button class='btn o s' data-a='car' data-v='" + x.id + "'" + (G.cash + G.carValue * 0.9 < x.buy ? " disabled" : "") + ">" + (x.buy ? "Купить" + (G.carValue ? " (старый продадим за " + money(G.carValue * 0.9, 1) + ")" : "") : "Пересесть") + "</button></div>") + "</div>").join("") +
+    "<h4>Расходы на жизнь</h4><div class='seg'>" + [["eco", "Экономно"], ["norm", "Обычно"], ["rich", "На широкую ногу"]].map(([k, t]) => "<button class='" + (G.lifestyle === k ? "on" : "") + "' data-a='lifestyle' data-v='" + k + "'>" + t + "</button>").join("") + "</div>" +
+    "<div class='tiny' style='margin-top:6px'>Еда, одежда, развлечения: " + money((G.housing === "parents" ? 9000 : 26000) * {eco: 0.75, norm: 1, rich: 1.8}[G.lifestyle]) + " в месяц. Экономно — настроение ниже, на широкую ногу — выше.</div>" +
+    "<h4>Привычки</h4>" + PERKS.map(p => "<div class='ctrl'><span>" + p.t + " · " + money(p.month) + "/мес<div class='tiny'>" + p.d + "</div></span>" + toggle("perk", p.id, G.perks.includes(p.id)) + "</div>").join("") + "</div></div></div>";
+  return h;
+}
+
+// ---------- ЦЕЛИ ----------
+function achList() {
+  const f = G.flags, nw = G.netWorth();
+  return [
+    ["💰 Первый миллион", nw >= 1e6], ["🏛 10 миллионов", nw >= 1e7], ["👑 100 миллионов", nw >= 1e8],
+    ["🏪 Первый бизнес", G.stats.bizOpened > 0], ["🌐 Империя: 3 бизнеса", G.biz.length >= 3], ["🌍 Своя франшиза", f.franchisor],
+    ["🤝 Продал бизнес", f.soldBiz], ["🚀 Бизнес-ангел", f.angel], ["🧊 Железные нервы", f.held], ["🛒 Купил на дне", f.boughtDip],
+    ["🏠 Рантье", G.flats.length >= 2], ["🎓 Наставник", f.mentor], ["💳 Отличный заёмщик", G.rating >= 750], ["🕵 Не обманешь", f.noScam],
+    ["😱 Продал на панике", f.panicSold, 1], ["🪤 Попался на пирамиду", f.scammed, 1], ["🔥 Выгорание", f.burnout, 1], ["💸 Брал в МФО", f.mfo, 1], ["📉 Закрыл бизнес", f.bizClosed, 1]
+  ];
+}
+function goals() {
+  const nw = G.netWorth();
+  return "<div class='g'><div class='g2'><div class='card'><h3>Цели <span class='pill gold'>" + G.quests.length + " из " + QUESTS.length + "</span></h3>" +
+    QUESTS.map(q => { const d = G.quests.includes(q.id); return "<div class='item" + (d ? " on" : "") + "'><div class='between'><span>" + (d ? "✅ " : "⬜ ") + q.t + "</span><span class='pill " + (d ? "good" : "gold") + "'>+" + q.xp + " XP</span></div></div>"; }).join("") + "</div>" +
+    "<div class='g'><div class='card'><h3>Звания</h3>" + TITLES.map(([v, t]) => "<div class='between' style='padding:6px 0;border-bottom:1px solid var(--line);" + (nw >= v ? "" : "color:var(--ink3)") + "'><span>" + (titleOf(nw) === t ? "👑 <b>" + t + "</b>" : (nw >= v ? "✓ " : "") + t) + "</span><span class='tiny'>от " + money(v) + "</span></div>").join("") + "</div>" +
+    "<div class='card'><h3>Достижения</h3><div class='ach'>" + achList().map(([t, on, neg]) => "<span class='" + (on ? (neg ? "neg" : "") : "off") + "'>" + t + "</span>").join("") + "</div></div></div></div></div>";
+}
+function logv() {
+  return "<div class='g2'><div class='card'><h3>Главное</h3><ul class='feed'>" + G.log.map(l => "<li><span class='dd'>" + dateStr(l.day).replace(/ (\d{4})$/, " $1") + "</span><span><b>" + l.title + "</b><br>" + l.text + "</span></li>").join("") + "</ul></div>" +
+    "<div class='card'><h3>Все события</h3><ul class='feed'>" + G.news.map(feedLi).join("") + "</ul></div></div>";
+}
+
+// ---------- модалки событий ----------
+function showQueue() {
+  const ev = G.queue[0]; if (!ev) return;
+  modalKind = "event";
+  $("modal").innerHTML = "<div class='eyebrow'>" + dateStr(G.day, true) + "</div><h2>" + ev.t + "</h2><p>" + ev.x + "</p><div class='choices'>" +
+    ev.ch.map((c, i) => "<button data-a='ch' data-v='" + i + "'" + (i === 0 ? " class='main'" : "") + "><b>" + c.l + "</b>" + (c.d ? "<small>" + c.d + "</small>" : "") + "</button>").join("") + "</div>";
+  $("ov").classList.remove("hidden"); renderHdr();
+}
+function closeModal() { $("ov").classList.add("hidden"); modalKind = null; }
+function info(title, html) { if (G.speed) G.resume = G.speed; G.speed = 0; modalKind = "info"; $("modal").innerHTML = "<h2>" + title + "</h2>" + html + "<div class='choices'><button class='main' data-a='infoOk'>Понятно</button></div>"; $("ov").classList.remove("hidden"); }
+
+// ---------- тосты ----------
+let toastN = 0;
+function toast(text, tone) {
+  if (!$("toasts") || $("app").classList.contains("hidden")) return;
+  if (G && G.speed >= 3 && !tone) return;
+  const el = document.createElement("div"); el.className = "toast " + (tone || ""); el.innerHTML = text;
+  $("toasts").appendChild(el);
+  while ($("toasts").children.length > 2) $("toasts").firstChild.remove();
+  setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 400); }, 3600);
+}
+
+// ---------- действия ----------
+const B_ = id => G.biz.find(b => b.id === id);
+const ACT = {
+  diff: d => { diffSel = d.v; renderStart(); },
+  edu: d => { eduSel = d.v; renderStart(); },
+  begin: () => {
+    G = newGame(($("pname").value || "").trim() || "Игрок", diffSel, eduSel); bench = null; TAB = "home"; finished = false;
+    if (eduSel === "none") G.degreeDone = true;
+    computeBench(); showApp();
+    info("Добро пожаловать, " + esc(G.name) + "!", "<p>Тебе 18, сегодня " + dateStr(0) + ". Время идёт само — управляй им кнопками ⏸ ▶ ▶▶ ▶▶▶ или проматывай на день, неделю, месяц.</p>" +
+      "<ul style='padding-left:18px;margin:0 0 8px'><li><b>Работа</b> — первые деньги и навыки.</li><li><b>Учёба</b> — курсы открывают новые профессии.</li><li><b>Бизнес</b> — место, оборудование, команда, реклама и прокачка.</li><li><b>Банк и инвестиции</b> — кредиты, вклад, акции, квартиры.</li><li><b>Жизнь</b> — следи за энергией, иначе выгоришь.</li></ul>" +
+      "<p class='tiny'>Все цены — в рублях 2026 года. В 30 лет твой капитал сравнят с 6 000 жизней из модели Монте-Карло.</p>");
+  },
+  cont: () => { if (loadGame()) { TAB = "home"; finished = false; computeBench(); showApp(); } },
+  tab: d => { TAB = d.v; render(true); const v = $("view"); v.classList.add("anim"); clearTimeout(window._an); window._an = setTimeout(() => v.classList.remove("anim"), 700); window.scrollTo({top: 0}); },
+  speed: d => { G.speed = +d.v; renderHdr(); },
+  skip: d => skipDays(+d.v),
+  ch: d => {
+    const ev = G.queue[0], c = ev.ch[+d.v], res = c.f() || "";
+    logBig(ev.t, c.l + ". " + res);
+    $("modal").innerHTML = "<div class='eyebrow'>" + ev.t + "</div><h2>" + c.l + "</h2><p>" + res + "</p><div class='choices'><button class='main' data-a='chok'>Продолжить</button></div>";
+  },
+  chok: () => { G.queue.shift(); closeModal(); if (G.queue.length) showQueue(); else { G.speed = G.resume || 0; G.resume = 0; } renderHdr(); render(true); },
+  infoOk: () => { closeModal(); G.speed = G.resume || 0; G.resume = 0; renderHdr(); },
+  apply: d => { applyJob(d.v); render(true); },
+  quit: () => { logBig("Увольнение", levelOf().t); G.job = null; news("Ты уволился."); render(true); },
+  int: d => { G.job.intensity = d.v; render(true); },
+  course: d => { const C = COURSES.find(c => c.id === d.v); spend(C.cost); G.course = {id: C.id, end: G.day + C.days}; news("📚 Начат курс «" + C.t + "»."); render(true); renderHdr(); },
+  house: d => { G.housing = d.v; news("🏠 Переезд: " + housingOf().t + "."); render(true); },
+  car: d => { const T = TRANSPORT.find(t => t.id === d.v); G.cash += G.carValue * 0.9; G.carValue = 0; spend(T.buy, "spentLife"); G.carValue = T.buy * 0.92; G.transport = T.id; news("🚗 Теперь у тебя: " + T.t + "."); render(true); renderHdr(); },
+  perk: d => { const on = d.v === "1"; G.perks = G.perks.filter(p => p !== d.id); if (on) G.perks.push(d.id); render(true); },
+  lifestyle: d => { G.lifestyle = d.v; render(true); },
+  rest: d => { if (d.v === "weekend") { spend(15000, "spentLife"); G.energy = clamp(G.energy + 20, 0, 100); G.mood = clamp(G.mood + 5, 0, 100); news("🌲 Выходные за городом: энергия +20."); } else { spend(120000, "spentLife"); G.vacation = 14; news("🏖 Отпуск на две недели!"); } render(true); renderHdr(); },
+  dep: d => { let v = d.v; if (v === "all") v = Math.max(0, G.cash); else if (v === "-all") v = -G.deposit; else v = +v; v = clamp(v, -G.deposit, Math.max(0, G.cash)); G.cash -= v; G.deposit += v; render(true); renderHdr(); },
+  stk: d => { trade("stk", d.v); }, cry: d => { trade("cry", d.v); },
+  loan: d => { const B = BANKS[d.b], v = +d.v; takeLoan(d.b, v, d.b === "mfo" ? 1 : d.b === "biz" ? 36 : 24); news("🏦 " + B.t + ": получено " + money(v) + ".", d.b === "mfo" ? "bad" : ""); render(true); renderHdr(); },
+  repay: d => { const l = G.loans.find(x => x.id === d.id); const v = Math.min(G.cash, l.principal, G.cash >= l.principal ? l.principal : 100000); spend(v); l.principal -= v; if (l.bank !== "mfo" && l.principal > 1) l.pay = annuity(l.principal, l.rate, Math.max(1, l.months)); G.loans = G.loans.filter(x => x.principal > 1); if (l.principal <= 1) news("✅ Кредит погашен досрочно.", "good"); render(true); renderHdr(); },
+  flat: d => {
+    const F = FLATS.find(f => f.id === d.v);
+    if (d.m === "cash" || (d.m === "home" && G.cash >= F.price)) spend(F.price);
+    else { const down = F.price * 0.2; spend(down); const l = takeLoan("mort", F.price - down, 240); G.cash -= F.price - down; }
+    if (d.m === "home") { G.ownHome = {id: F.id, value: F.price}; G.housing = "own"; news("🏡 Своя квартира! Переезжаешь.", "good"); }
+    else { G.flats.push({id: F.id, value: F.price, rent: F.rent, vacant: 1}); news("🏠 Куплена квартира под сдачу: " + F.t + ".", "good"); }
+    logBig("Недвижимость", F.t + " за " + money(F.price)); render(true); renderHdr();
+  },
+  sellflat: d => { const f = G.flats[+d.v]; G.cash += f.value * 0.97; G.flats.splice(+d.v, 1); news("Квартира продана за " + money(f.value * 0.97) + "."); render(true); renderHdr(); },
+  wz: () => wzOpen(),
+  wzSet: d => { const k = d.k; let v = d.v; if (k === "franchise" || k === "ownerWorks") v = v === "1"; W[k] = v; if (k === "type" || k === "loc") W.step++; if (k === "type") { const T = BIZ[v]; W.staff = T.studio ? 1 : T.staffPct ? 2 : 1; W.franchise = false; W.equip = "used"; } if (k === "loc") { const L = BIZ[W.type].locs.find(l => l.id === v); if (L.noStaff) W.staff = 0; } wzRender(); },
+  wzNum: d => { W[d.k] = Math.max(0, W[d.k] + +d.v); if (d.k === "staff") W.staff = Math.min(W.staff, 12); wzRender(); },
+  wzNext: () => { W.step++; wzRender(); }, wzBack: () => { W.step--; wzRender(); },
+  wzClose: () => { closeModal(); G.speed = G.resume || 0; G.resume = 0; },
+  wzFin: d => wzFinish(d.v),
+  bstaff: d => { const b = B_(d.id); b.staff = clamp(b.staff + +d.v, 0, 40); render(true); },
+  bpay: d => { B_(d.id).pay = d.v; render(true); },
+  bowner: d => { B_(d.id).ownerWorks = d.v === "1"; render(true); },
+  bmgr: d => { const b = B_(d.id); b.manager = d.v === "1"; if (b.manager) news("👔 " + b.name + ": нанят управляющий."); render(true); },
+  bmkt: d => { const b = B_(d.id), step = b.marketing >= 100000 ? 50000 : 10000; b.marketing = clamp(b.marketing + step * +d.v, 0, 2000000); render(true); },
+  bauto: d => { B_(d.id).autoBuy = d.v === "1"; render(true); },
+  binv: d => { const b = B_(d.id); if (G.cash >= 100000) { spend(100000); G.stats.earnedBiz -= 100000; b.inv += 100000; b.flagStock = false; } render(true); renderHdr(); },
+  bnewEq: d => { const b = B_(d.id), T = BIZ[b.type]; if (G.cash < T.equip.new) return; G.cash += T.equip.used * Math.max(0.15, 1 - b.equip.age / 1825) * 0.5; spend(T.equip.new); b.equip = {mode: "new", age: 0, leaseLeft: 0, warranty: 365}; b.broken = 0; news("✨ " + b.name + ": новое оборудование."); render(true); renderHdr(); },
+  bup: d => { const b = B_(d.id), lv = b.up[d.v], c = UP_COST[d.v][lv]; if (G.cash < c) return; spend(c); G.stats.earnedBiz -= c; b.up[d.v]++; news("⬆️ " + b.name + ": «" + BIZ[b.type].up[d.v] + "» — уровень " + b.up[d.v] + "."); render(true); renderHdr(); },
+  bsell: d => { const b = B_(d.id), p = G.bizValue(b) * 0.8; modalConfirm("Продать «" + esc(b.name) + "»?", "Быстрая продажа — за 80% оценки: " + money(p) + ". Если подождать, может прийти покупатель с лучшей ценой.", () => { sellBiz(b, p); news("🤝 Бизнес продан за " + money(p) + ".", "good"); }); },
+  bclose: d => { const b = B_(d.id); modalConfirm("Закрыть «" + esc(b.name) + "»?", "Оборудование продадим за 40% стоимости, товар — за 70%. Бизнес исчезнет.", () => { closeBiz(b, 0.4); news("Бизнес закрыт.", "bad"); }); },
+  yes: () => { const f = window._confirm; closeModal(); G.speed = G.resume || 0; f && f(); render(true); renderHdr(); },
+  no: () => { closeModal(); G.speed = G.resume || 0; },
+  again: () => { $("final").classList.add("hidden"); $("start").classList.remove("hidden"); renderStart(); window.scrollTo(0, 0); }
+};
+function modalConfirm(t, x, f) { if (G.speed) G.resume = G.speed; G.speed = 0; window._confirm = f; modalKind = "confirm"; $("modal").innerHTML = "<h2>" + t + "</h2><p>" + x + "</p><div class='choices'><button class='main' data-a='yes'>Да</button><button data-a='no'>Отмена</button></div>"; $("ov").classList.remove("hidden"); }
+function trade(kind, v) {
+  const val = kind === "stk" ? G.stockVal() : G.cryptoVal(), px = kind === "stk" ? G.idx : G.cidx, fee = kind === "stk" ? 0.003 : 0.01;
+  let amt = v === "all" ? Math.max(0, G.cash) : v === "-all" ? -val : +v;
+  if (amt > 0) { amt = Math.min(amt, G.cash); G.cash -= amt; if (kind === "stk") G.units += amt * (1 - fee) / px; else G.cunits += amt * (1 - fee) / px; }
+  else { amt = Math.min(-amt, val); const u = amt / px; if (kind === "stk") G.units -= u; else G.cunits -= u; G.cash += amt * (1 - fee); }
+  render(true); renderHdr();
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-a]"); if (!el || el.disabled) return;
+  const f = ACT[el.dataset.a]; if (f) { e.preventDefault(); f(el.dataset, el); }
+});
+$("ov").addEventListener("click", e => { if (e.target === $("ov") && (modalKind === "wz" || modalKind === "confirm")) ACT[modalKind === "wz" ? "wzClose" : "no"](); });
+
+// ---------- финал ----------
+let finished = false;
+function finish() {
+  if (finished) return; finished = true;
+  G.speed = 0; saveGame();
+  const fin = G.netWorth(), k2040 = Math.pow(1.05, 14);
+  const P3 = bench ? ["Работа", "Бизнес", "Гибрид"].map(key => { const a = bench[key].finals; let c = 0; for (const v of a) if (v < fin) c++; return {key, p: c / a.length, med: bench[key].median}; }) : [];
+  const title = titleOf(fin);
+  let recs = [];
+  try { recs = JSON.parse(localStorage.getItem("empire30_records") || "[]"); recs.push({n: G.name, v: fin, d: DIFF[G.diff].t, t: title}); recs.sort((a, b) => b.v - a.v); recs = recs.slice(0, 8); localStorage.setItem("empire30_records", JSON.stringify(recs)); } catch (e) { recs = [{n: G.name, v: fin, d: DIFF[G.diff].t, t: title}]; }
+  const st = G.stats, tips = [];
+  if (!G.stats.bizOpened) tips.push("Ты так и не открыл своё дело. В модели «гибрид» — работа плюс свой проект — даёт на 61% больше, чем просто работа.");
+  if (G.flags.panicSold) tips.push("Продажа акций на обвале зафиксировала убыток: рынок потом восстановился без тебя.");
+  if (G.flags.mfo) tips.push("Займы в МФО под 290% годовых съедают деньги и кредитный рейтинг. Лучше подушка безопасности на 3–6 месяцев.");
+  if (G.flags.scammed) tips.push("«30% в месяц» — всегда пирамида. Честные инвестиции дают 5–15% в год.");
+  if (G.flags.burnout) tips.push("Выгорание стоило тебе недель без дохода. Управляющий и отдых — тоже инвестиции.");
+  if (G.stats.bizClosed) tips.push("Закрытый бизнес — нормальная часть пути: в России половина новых компаний не доживает до 3 лет. Важно, чтобы провал не утянул тебя в долги.");
+  if (G.deposit + G.stockVal() < fin * 0.05 && fin > 2e6) tips.push("Почти ничего не лежало в фонде акций. До 30 лет доход важнее доходности, но дальше сложный процент начинает работать.");
+  if (!tips.length) tips.push("Сильная игра: работа, развитие, свой бизнес и разумный риск — ровно то, что модель называет лучшей стратегией.");
+  $("app").classList.add("hidden"); closeModal(); $("toasts").innerHTML = "";
+  const el = $("final"); el.classList.remove("hidden");
+  el.innerHTML = "<div class='fin-hero'><div class='eyebrow' style='color:var(--gold2)'>" + dateStr(TOTAL_DAYS) + " · тебе 30 · " + DIFF[G.diff].t.toLowerCase() + " уровень</div><h1>" + esc(G.name) + ": «" + title + "»</h1>" +
+    "<div class='big'>" + money(fin) + "</div><div style='color:#D8D2C2'>капитал в ценах 2026 года · в рублях 2040 года: " + money(fin * k2040) + "</div></div>" +
+    "<div class='g2'><div class='g'>" +
+    (P3.length ? "<div class='card'><h3>Ты против 6 000 жизней модели</h3><div class='pct'>" + P3.map(x => "<div class='r'><span>Богаче, чем<br><b>«" + x.key + "»</b></span><div class='tr'><b style='width:" + Math.round(x.p * 100) + "%;background:var(--" + ({"Работа": "job", "Бизнес": "biz", "Гибрид": "hyb"})[x.key] + ")'></b></div><b>" + Math.round(x.p * 100) + "%</b></div>").join("") +
+      "</div><div class='tiny'>Типичный итог модели (в ценах 2026): работа " + money(P3[0].med) + ", бизнес " + money(P3[1].med) + ", гибрид " + money(P3[2].med) + ".</div></div>" : "") +
+    "<div class='card'><h3>Откуда капитал</h3><table class='t'>" + [["Работа и подработки", st.earnedJob], ["Бизнесы (после всех расходов)", st.earnedBiz], ["Инвестиции, вклады, аренда", st.earnedInvest], ["Помощь родителей", st.parents || 0], ["Жизнь: жильё, еда, машины, отдых", -st.spentLife], ["Проценты по кредитам", -st.interest]]
+      .filter(r => Math.abs(r[1]) > 1).map(r => "<tr><td>" + r[0] + "</td><td class='n " + (r[1] >= 0 ? "good" : "bad") + "'>" + (r[1] >= 0 ? "+" : "") + money(r[1]) + "</td></tr>").join("") + "</table><div class='tiny' style='margin-top:6px'>Бизнесов открыто: " + st.bizOpened + ", закрыто: " + st.bizClosed + ". Целей выполнено: " + G.quests.length + " из " + QUESTS.length + ".</div></div>" +
+    "<div class='card'><h3>Достижения</h3><div class='ach'>" + achList().filter(a => a[1]).map(([t, on, neg]) => "<span class='" + (neg ? "neg" : "") + "'>" + t + "</span>").join("") + "</div></div></div>" +
+    "<div class='g'><div class='card'><h3>Твой путь</h3><div class='legend'><span><i class='me'></i>Ты</span><span><i style='border-color:var(--job)'></i>Работа</span><span><i style='border-color:var(--biz)'></i>Бизнес</span><span><i style='border-color:var(--hyb)'></i>Гибрид</span></div><div id='fchart'></div></div>" +
+    "<div class='card'><h3>Разбор от модели</h3><ul style='padding-left:18px;margin:0'>" + tips.map(t => "<li style='margin:6px 0'>" + t + "</li>").join("") + "</ul></div>" +
+    "<div class='card'><h3>Рекорды на этом устройстве</h3><table class='t'><tr><th>Игрок</th><th class='n'>Капитал в 30</th><th>Уровень</th></tr>" + recs.map(r => "<tr><td>" + esc(r.n) + "</td><td class='n'>" + money(r.v) + "</td><td>" + r.d + "</td></tr>").join("") + "</table></div>" +
+    "<button class='gold-btn' data-a='again'>Прожить жизнь заново</button></div></div>";
+  drawChart($("fchart"), true);
+  try { localStorage.removeItem("empire30_save"); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+renderStart();
+document.addEventListener("visibilitychange", () => { if (G && !G.done && document.visibilityState === "hidden") saveGame(); });
+window.addEventListener("pagehide", () => { if (G && !G.done) saveGame(); });
+</script></body></html>
